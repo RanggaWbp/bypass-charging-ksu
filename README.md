@@ -24,6 +24,52 @@ The switch writes `1`/`0` to the sysfs node immediately and saves the chosen
 state to `/data/adb/bypass-charging/state`. `service.sh` re-applies that value
 after boot because the kernel voter state resets on reboot.
 
+## Manual use (without the module)
+
+Requires root (`su`); the sysfs node is root-only (`0644`).
+
+Check current state (`1` = aktif, `0` = nonaktif):
+
+```sh
+cat /sys/class/power_supply/battery/bypass_charging
+```
+
+Enable bypass charging:
+
+```sh
+su -c 'echo 1 > /sys/class/power_supply/battery/bypass_charging'
+```
+
+Disable bypass charging:
+
+```sh
+su -c 'echo 0 > /sys/class/power_supply/battery/bypass_charging'
+```
+
+Verify the result:
+
+```sh
+cat /sys/class/power_supply/battery/bypass_charging
+cat /sys/class/power_supply/battery/status
+cat /sys/class/power_supply/battery/capacity
+```
+
+The kernel voter state resets on reboot, so run the enable command again after
+every boot. Optional boot hook without this module: if your root manager runs
+`/data/adb/service.d/*.sh`, save this as
+`/data/adb/service.d/bypass-charging.sh` and `chmod 0755`:
+
+```sh
+#!/system/bin/sh
+NODE=/sys/class/power_supply/battery/bypass_charging
+i=0
+while [ ! -e "$NODE" ] && [ "$i" -lt 30 ]; do
+  sleep 1
+  i=$((i + 1))
+done
+[ -e "$NODE" ] && echo 1 > "$NODE"
+```
+
 ## WebUI
 
 - Mobile-first Material 3 Expressive layout using bundled

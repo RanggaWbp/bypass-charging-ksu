@@ -1,5 +1,8 @@
 #!/system/bin/sh
 
+# BakaSU hot install: module is usable immediately, no reboot needed
+MODULE_HOT_INSTALL_REQUEST=true
+
 ui_print "- Installing Bypass Charging WebUI"
 chmod 0755 "$MODPATH/service.sh"
 chmod -R 0755 "$MODPATH/webroot"

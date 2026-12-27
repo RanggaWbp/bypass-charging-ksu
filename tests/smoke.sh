@@ -10,21 +10,38 @@ fail() {
 }
 
 for file in module.prop customize.sh service.sh \
-  webroot/index.html webroot/styles.css webroot/app.js \
+  webroot/index.html webroot/styles.css webroot/app.js webroot/locales.js \
   webroot/m3.css webroot/material.js; do
   [ -s "$MOD/$file" ] || fail "missing $file"
 done
+
+grep -q '^MODULE_HOT_INSTALL_REQUEST=true$' "$MOD/customize.sh" \
+  || fail "missing BakaSU hot install request"
 
 sh -n "$MOD/customize.sh"
 sh -n "$MOD/service.sh"
 
 if command -v node >/dev/null 2>&1; then
   node --check "$MOD/webroot/app.js"
+  node --check "$MOD/webroot/locales.js"
   node --check "$MOD/webroot/material.js"
+  LOCALES="$MOD/webroot/locales.js" node --input-type=module <<'JS'
+import { pathToFileURL } from 'node:url';
+const { MESSAGES, RTL_LOCALES } = await import(pathToFileURL(process.env.LOCALES).href);
+const keys = Object.keys(MESSAGES.en).sort().join(',');
+for (const [locale, messages] of Object.entries(MESSAGES)) {
+  if (Object.keys(messages).sort().join(',') !== keys) {
+    throw new Error(`locale key mismatch: ${locale}`);
+  }
+}
+if (Object.keys(MESSAGES).length < 44) throw new Error('locale catalog incomplete');
+if (!RTL_LOCALES.includes('ar')) throw new Error('missing RTL locale');
+JS
 fi
 
 if grep -nE 'https?://' "$MOD/webroot/index.html" "$MOD/webroot/styles.css" \
-  "$MOD/webroot/app.js" "$MOD/webroot/m3.css" "$MOD/webroot/material.js" >/dev/null 2>&1; then
+  "$MOD/webroot/app.js" "$MOD/webroot/locales.js" "$MOD/webroot/m3.css" \
+  "$MOD/webroot/material.js" >/dev/null 2>&1; then
   fail "webroot references an external URL"
 fi
 

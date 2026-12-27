@@ -1,10 +1,49 @@
 import './material.js';
+import { MESSAGES, RTL_LOCALES } from './locales.js';
 
 const NODE = '/sys/class/power_supply/battery/bypass_charging';
 const BATTERY_STATUS = '/sys/class/power_supply/battery/status';
 const BATTERY_CAPACITY = '/sys/class/power_supply/battery/capacity';
 const STATE_DIR = '/data/adb/bypass-charging';
 const STATE_FILE = `${STATE_DIR}/state`;
+
+function detectLocale() {
+  const tags = [navigator.language, ...(Array.isArray(navigator.languages) ? navigator.languages : [])]
+    .filter(Boolean)
+    .map((tag) => String(tag).replace('_', '-').toLowerCase());
+  for (const tag of tags) {
+    const [base, ...rest] = tag.split('-');
+    if (base === 'zh') {
+      if (rest.includes('hk') || rest.includes('mo')) return 'zh-HK';
+      if (rest.includes('tw') || rest.includes('hant')) return 'zh-TW';
+      return 'zh-CN';
+    }
+    if (base === 'pt' && rest.includes('br')) return 'pt-BR';
+    const mapped = base === 'in' ? 'id' : base === 'iw' ? 'he' : base === 'tl' ? 'fil' : base;
+    if (Object.prototype.hasOwnProperty.call(MESSAGES, mapped)) return mapped;
+  }
+  return 'en';
+}
+
+const locale = detectLocale();
+const strings = MESSAGES[locale] || MESSAGES.en;
+const t = (key) => strings[key] ?? MESSAGES.en[key] ?? key;
+
+function applyStaticTranslations() {
+  document.documentElement.lang = locale;
+  document.documentElement.dir = RTL_LOCALES.includes(locale) ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    el.innerHTML = t(el.dataset.i18nHtml);
+  });
+  document.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
+    el.setAttribute('aria-label', t(el.dataset.i18nAriaLabel));
+  });
+}
+
+applyStaticTranslations();
 
 const ui = {
   card: document.getElementById('controlCard'),
@@ -52,7 +91,7 @@ function writeCommand(enable) {
 function exec(cmd) {
   return new Promise((resolve) => {
     if (!bridge) {
-      resolve({ errno: 127, stdout: '', stderr: 'Bridge WebUI KernelSU tidak tersedia.' });
+      resolve({ errno: 127, stdout: '', stderr: t('bridgeUnavailable') });
       return;
     }
 
@@ -74,7 +113,7 @@ function exec(cmd) {
     };
 
     window[key] = finish;
-    timer = setTimeout(() => finish(124, '', 'Perintah shell timeout.'), 8000);
+    timer = setTimeout(() => finish(124, '', t('shellTimeout')), 8000);
 
     try {
       ksu.exec(cmd, '{}', key);
@@ -95,12 +134,18 @@ function parseFields(text) {
 
 function batteryStatusLabel(raw) {
   const labels = {
-    Charging: 'Mengisi',
-    Discharging: 'Tidak mengisi',
-    'Not charging': 'Tidak mengisi',
-    Full: 'Penuh',
+    Charging: t('batteryCharging'),
+    Discharging: t('batteryNotCharging'),
+    'Not charging': t('batteryNotCharging'),
+    Full: t('batteryFull'),
   };
   return labels[raw] || raw || '—';
+}
+
+function writeError(result) {
+  const keys = { 2: 'errNodeMissing', 3: 'errWriteNode', 4: 'errStateDir', 5: 'errSaveState' };
+  const key = keys[result.errno];
+  return key ? t(key) : (result.stderr.trim() || t('changeFailed'));
 }
 
 function showToast(message) {
@@ -130,12 +175,12 @@ function renderUnsupported() {
   supported = false;
   bypassOn = false;
   ui.card.dataset.state = 'unsupported';
-  ui.stateLabel.textContent = 'Tidak tersedia';
-  ui.stateTitle.textContent = 'Node bypass tidak ditemukan';
-  ui.stateDesc.textContent = 'Flash kernel dengan patch bypass charging, lalu reboot.';
+  ui.stateLabel.textContent = t('unavailable');
+  ui.stateTitle.textContent = t('nodeMissingTitle');
+  ui.stateDesc.textContent = t('nodeMissingDesc');
   ui.capacity.textContent = '—';
   ui.batteryStatus.textContent = '—';
-  ui.nodeState.textContent = 'Tidak ada';
+  ui.nodeState.textContent = t('missing');
   ui.nodeState.dataset.state = 'error';
   if (ui.switch) ui.switch.selected = false;
   syncControls();
@@ -145,12 +190,12 @@ function renderError(title, detail) {
   supported = false;
   bypassOn = false;
   ui.card.dataset.state = 'error';
-  ui.stateLabel.textContent = 'Kendala';
+  ui.stateLabel.textContent = t('problem');
   ui.stateTitle.textContent = title;
   ui.stateDesc.textContent = detail;
   ui.capacity.textContent = '—';
   ui.batteryStatus.textContent = '—';
-  ui.nodeState.textContent = 'Tidak diketahui';
+  ui.nodeState.textContent = t('unknown');
   ui.nodeState.dataset.state = 'error';
   if (ui.switch) ui.switch.selected = false;
   syncControls();
@@ -167,25 +212,23 @@ function renderStatus(fields) {
   ui.card.dataset.state = bypassOn ? 'active' : 'idle';
   ui.capacity.textContent = fields.capacity ? `${fields.capacity}%` : '—';
   ui.batteryStatus.textContent = batteryStatusLabel(fields.battery_status);
-  ui.nodeState.textContent = 'Terpasang';
+  ui.nodeState.textContent = t('present');
   ui.nodeState.dataset.state = 'ok';
-  ui.stateLabel.textContent = bypassOn ? 'Bypass aktif' : 'Bypass nonaktif';
-  ui.stateTitle.textContent = bypassOn ? 'Baterai tidak diisi' : 'Pengisian normal';
-  ui.stateDesc.textContent = bypassOn
-    ? 'Input USB tetap online. Pengisian utama dan SMB1355 paralel dimatikan.'
-    : 'Kernel memakai jalur pengisian bawaan saat USB tersambung.';
+  ui.stateLabel.textContent = bypassOn ? t('activeLabel') : t('inactiveLabel');
+  ui.stateTitle.textContent = bypassOn ? t('activeTitle') : t('inactiveTitle');
+  ui.stateDesc.textContent = bypassOn ? t('activeDesc') : t('inactiveDesc');
   if (ui.switch) ui.switch.selected = bypassOn;
   syncControls();
 }
 
 async function loadStatus() {
   if (!bridge) {
-    renderError('WebUI harus dibuka dari KernelSU', 'Bridge ksu tidak terdeteksi. Buka modul ini dari KernelSU Manager.');
+    renderError(t('mustOpenFromKsu'), t('bridgeMissingDesc'));
     return;
   }
   const result = await exec(STATUS_CMD);
   if (result.errno !== 0) {
-    renderError('Gagal membaca status', result.stderr.trim() || 'Perintah shell gagal.');
+    renderError(t('readFailed'), result.stderr.trim() || t('shellFailed'));
     return;
   }
   renderStatus(parseFields(result.stdout));
@@ -198,7 +241,7 @@ async function runBusy(task) {
   try {
     await task();
   } catch (error) {
-    renderError('Terjadi kesalahan', error && error.message ? error.message : String(error));
+    renderError(t('unexpectedError'), error && error.message ? error.message : String(error));
   } finally {
     busy = false;
     syncControls();
@@ -212,23 +255,21 @@ ui.switch.addEventListener('change', () => {
     return;
   }
   runBusy(async () => {
-    ui.stateLabel.textContent = 'Menerapkan';
-    ui.stateTitle.textContent = enable ? 'Mengaktifkan bypass…' : 'Menonaktifkan bypass…';
-    ui.stateDesc.textContent = 'Menulis node kernel dan menyimpan state boot.';
+    ui.stateLabel.textContent = t('applying');
+    ui.stateTitle.textContent = enable ? t('enabling') : t('disabling');
+    ui.stateDesc.textContent = t('writing');
     const result = await exec(writeCommand(enable));
     const ok = result.errno === 0;
-    showToast(ok
-      ? (enable ? 'Bypass charging aktif' : 'Bypass charging nonaktif')
-      : (result.stderr.trim() || 'Gagal mengubah bypass charging.'));
+    showToast(ok ? (enable ? t('enabledToast') : t('disabledToast')) : writeError(result));
     await loadStatus();
   });
 });
 
 ui.refresh.addEventListener('click', () => {
   runBusy(async () => {
-    ui.stateLabel.textContent = 'Memeriksa';
-    ui.stateTitle.textContent = 'Menyegarkan status…';
-    ui.stateDesc.textContent = 'Membaca node kernel dan status baterai.';
+    ui.stateLabel.textContent = t('checking');
+    ui.stateTitle.textContent = t('refreshingTitle');
+    ui.stateDesc.textContent = t('refreshingDesc');
     await loadStatus();
   });
 });

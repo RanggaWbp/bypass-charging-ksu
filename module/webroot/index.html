@@ -39,33 +39,33 @@
     <main>
       <section class="hero" aria-labelledby="pageTitle">
         <h1 id="pageTitle">Bypass <span>charging.</span></h1>
-        <p class="hero-copy">Daya USB tetap masuk. Pengisian baterai ditahan di level kernel.</p>
+        <p class="hero-copy" data-i18n="heroCopy">Daya USB tetap masuk. Pengisian baterai ditahan di level kernel.</p>
       </section>
 
       <md-gb-card id="controlCard" class="control-card" color="filled" data-state="loading">
         <div class="control-body">
           <div class="control-copy">
-            <div class="state-label" id="stateLabel" role="status" aria-live="polite">Memeriksa</div>
-            <h2 id="stateTitle">Membaca node kernel</h2>
-            <p id="stateDesc">Mengambil status bypass charging dari sysfs.</p>
+            <div class="state-label" id="stateLabel" role="status" aria-live="polite" data-i18n="checking">Memeriksa</div>
+            <h2 id="stateTitle" data-i18n="readingNodeTitle">Membaca node kernel</h2>
+            <p id="stateDesc" data-i18n="readingNodeDesc">Mengambil status bypass charging dari sysfs.</p>
           </div>
-          <md-gb-switch id="bypassSwitch" aria-label="Aktifkan bypass charging" disabled></md-gb-switch>
+          <md-gb-switch id="bypassSwitch" aria-label="Aktifkan bypass charging" data-i18n-aria-label="switchAria" disabled></md-gb-switch>
         </div>
         <div class="control-footer">
-          <span class="persist-note">State tersimpan diterapkan ulang saat boot</span>
+          <span class="persist-note" data-i18n="persistNote">State tersimpan diterapkan ulang saat boot</span>
           <md-gb-button id="refreshBtn" color="outlined" size="sm" square disabled>
             <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
-            Muat ulang
+            <span data-i18n="reload">Muat ulang</span>
           </md-gb-button>
         </div>
       </md-gb-card>
 
-      <section class="metrics" aria-label="Status baterai dan node">
+      <section class="metrics" aria-label="Status baterai dan node" data-i18n-aria-label="metricsAria">
         <md-gb-card class="metric-card" color="outlined">
           <div class="metric-body">
             <div class="metric-top">
               <svg class="icon" aria-hidden="true"><use href="#i-battery"></use></svg>
-              <span>Baterai</span>
+              <span data-i18n="batteryLabel">Baterai</span>
             </div>
             <div class="metric-value" id="capacity">—</div>
             <div class="metric-sub" id="batteryStatus">—</div>
@@ -76,7 +76,7 @@
           <div class="metric-body">
             <div class="metric-top">
               <svg class="icon" aria-hidden="true"><use href="#i-power"></use></svg>
-              <span>Node kernel</span>
+              <span data-i18n="nodeLabel">Node kernel</span>
             </div>
             <div class="metric-value metric-value-small" id="nodeState" data-state="pending">—</div>
             <code class="node-path">/sys/class/power_supply/battery/<wbr><span>bypass_charging</span></code>
@@ -85,9 +85,9 @@
       </section>
 
       <section class="info" aria-labelledby="infoTitle">
-        <h2 id="infoTitle">Cara kerja</h2>
-        <p>Toggle menulis <code>1</code> atau <code>0</code> ke node bypass. Kernel memakai voter <code>BYPASS_VOTER</code> untuk mematikan <code>CHG_DISABLE</code> dan <code>PL_DISABLE</code>, jadi pengisian utama serta SMB1355 paralel berhenti sementara input USB tetap online.</p>
-        <p>Voter kernel kembali ke kondisi awal setelah reboot. Modul menyimpan pilihan terakhir dan menerapkannya ulang lewat <code>service.sh</code>.</p>
+        <h2 id="infoTitle" data-i18n="howTitle">Cara kerja</h2>
+        <p data-i18n-html="howP1">Toggle menulis <code>1</code> atau <code>0</code> ke node bypass. Kernel memakai voter <code>BYPASS_VOTER</code> untuk mematikan <code>CHG_DISABLE</code> dan <code>PL_DISABLE</code>, jadi pengisian utama serta SMB1355 paralel berhenti sementara input USB tetap online.</p>
+        <p data-i18n-html="howP2">Voter kernel kembali ke kondisi awal setelah reboot. Modul menyimpan pilihan terakhir dan menerapkannya ulang lewat <code>service.sh</code>.</p>
       </section>
     </main>
   </div>

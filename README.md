@@ -20,6 +20,11 @@ Flashable KernelSU module with a Material 3 Expressive WebUI for the kernel
 2. Install through KernelSU Manager.
 3. Open the module's WebUI action and toggle **Bypass charging**.
 
+On BakaSU with hot install support, the module goes live without a reboot
+(`MODULE_HOT_INSTALL_REQUEST=true` in `customize.sh`). On other KernelSU/Magisk
+managers, reboot after installing the module. Toggling bypass charging itself
+does not require a reboot.
+
 The switch writes `1`/`0` to the sysfs node immediately and saves the chosen
 state to `/data/adb/bypass-charging/state`. `service.sh` re-applies that value
 after boot because the kernel voter state resets on reboot.
@@ -76,6 +81,15 @@ done
   `@material/web` 2.5.0 `labs/gb` components (`md-gb-card`, `md-gb-switch`,
   `md-gb-button`).
 - No external network requests: Material bundle, styles, icons are local.
+- Automatically follows the system language (`navigator.language`), including
+  RTL layout for Arabic, Persian, and Hebrew. Bundled locales: `ar`, `az`,
+  `be`, `bn`, `bs`, `da`, `de`, `en`, `es`, `et`, `fa`, `fil`, `fr`, `gl`,
+  `he`, `hi`, `hr`, `hu`, `id`, `it`, `ja`, `kn`, `ko`, `lt`, `lv`, `mr`,
+  `ms`, `nl`, `pl`, `pt`, `pt-BR`, `ro`, `ru`, `sl`, `sr`, `te`, `th`, `tk`,
+  `tr`, `uk`, `vi`, `zh-CN`, `zh-HK`, `zh-TW`. Other locales fall back to
+  English.
+- Locale catalog: `module/webroot/locales.js` (`id`/`en` hand-written, other
+  locales machine-translated).
 - Shows capacity/status from the battery power supply and live node state.
 - `Material Web` is Apache-2.0; license kept at
   `module/webroot/LICENSE.material-web`.
@@ -91,6 +105,7 @@ module/
     index.html
     styles.css
     app.js
+    locales.js
     m3.css
     material.js
     LICENSE.material-web

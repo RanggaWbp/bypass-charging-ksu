@@ -1,6 +1,6 @@
 id=bypass_charging
 name=Bypass Charging
-version=v1.0.2
+version=v1.0.1
 versionCode=3
 author=RanggaWbp
 description=Bypass charging toggle with Material 3 Expressive WebUI (follows system language).

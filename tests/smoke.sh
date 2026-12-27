@@ -39,6 +39,11 @@ if (!RTL_LOCALES.includes('ar')) throw new Error('missing RTL locale');
 JS
 fi
 
+if grep -RInE 'SMB1355|BYPASS_VOTER|CHG_DISABLE|PL_DISABLE' \
+  "$ROOT/module" "$ROOT/README.md" >/dev/null 2>&1; then
+  fail "device-specific charger wording in module or README"
+fi
+
 if grep -nE 'https?://' "$MOD/webroot/index.html" "$MOD/webroot/styles.css" \
   "$MOD/webroot/app.js" "$MOD/webroot/locales.js" "$MOD/webroot/m3.css" \
   "$MOD/webroot/material.js" >/dev/null 2>&1; then

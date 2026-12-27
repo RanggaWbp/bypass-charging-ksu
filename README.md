@@ -14,6 +14,12 @@ Flashable KernelSU module with a Material 3 Expressive WebUI for the kernel
 - Kernel built with the `bypass_charging` sysfs attribute.
 - KernelSU / BakaSU manager.
 
+The module itself is device-agnostic: it only reads/writes the
+`bypass_charging` node. The kernel side must provide that node; the reference
+patch targets the Qualcomm `qpnp-smb2`/`smb-lib` charger driver, so other
+devices need an equivalent kernel implementation. If the node is absent, the
+WebUI shows **Unavailable**.
+
 ## Install
 
 1. Pack `module/` contents at zip root, or use the built zip.

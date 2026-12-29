@@ -18,6 +18,16 @@ done
 grep -q '^MODULE_HOT_INSTALL_REQUEST=true$' "$MOD/customize.sh" \
   || fail "missing BakaSU hot install request"
 
+grep -q '^updateJson=https://raw.githubusercontent.com/RanggaWbp/bypass-charging-ksu/main/update.json$' "$MOD/module.prop" \
+  || fail "missing updateJson in module.prop"
+
+python3 - "$ROOT/update.json" <<'PY'
+import json, sys
+data = json.load(open(sys.argv[1]))
+for key in ('version', 'versionCode', 'zipUrl', 'changelog', 'support'):
+    assert key in data, f'missing {key} in update.json'
+PY
+
 sh -n "$MOD/customize.sh"
 sh -n "$MOD/service.sh"
 

@@ -1,7 +1,8 @@
 # Bypass Charging — KernelSU module
 
 Flashable KernelSU module with a Material 3 Expressive WebUI for the kernel
-`/sys/class/power_supply/battery/bypass_charging` toggle.
+bypass charging toggle. Supports `/sys/kernel/bypass_charge/bypass_charging`
+(preferred) and `/sys/class/power_supply/battery/bypass_charging`.
 
 ## Preview
 
@@ -11,14 +12,18 @@ Flashable KernelSU module with a Material 3 Expressive WebUI for the kernel
 
 ## Requirements
 
-- Kernel built with the `bypass_charging` sysfs attribute.
+- Kernel built with a `bypass_charging` sysfs attribute at either
+  `/sys/kernel/bypass_charge/bypass_charging` or
+  `/sys/class/power_supply/battery/bypass_charging`.
 - KernelSU / BakaSU manager.
 
-The module itself is device-agnostic: it only reads/writes the
-`bypass_charging` node. The kernel side must provide that node; the reference
+The module itself is device-agnostic: it probes both node paths and uses the
+first one present (`/sys/kernel/bypass_charge/bypass_charging` first, then
+`/sys/class/power_supply/battery/bypass_charging`). The kernel side must
+provide that node; the reference
 patch targets the Qualcomm `qpnp-smb2`/`smb-lib` charger driver, so other
-devices need an equivalent kernel implementation. If the node is absent, the
-WebUI shows **Unavailable**.
+devices need an equivalent kernel implementation. If neither node is present,
+the WebUI shows **Unavailable**.
 
 ## Install
 
@@ -37,30 +42,32 @@ after boot because the kernel voter state resets on reboot.
 
 ## Manual use (without the module)
 
-Requires root (`su`); the sysfs node is root-only (`0644`).
+Requires root (`su`); the sysfs node is root-only (`0644`). Examples below use
+`/sys/kernel/bypass_charge/bypass_charging`; on kernels exposing the old path,
+use `/sys/class/power_supply/battery/bypass_charging` instead.
 
 Check current state (`1` = aktif, `0` = nonaktif):
 
 ```sh
-cat /sys/class/power_supply/battery/bypass_charging
+cat /sys/kernel/bypass_charge/bypass_charging
 ```
 
 Enable bypass charging:
 
 ```sh
-su -c 'echo 1 > /sys/class/power_supply/battery/bypass_charging'
+su -c 'echo 1 > /sys/kernel/bypass_charge/bypass_charging'
 ```
 
 Disable bypass charging:
 
 ```sh
-su -c 'echo 0 > /sys/class/power_supply/battery/bypass_charging'
+su -c 'echo 0 > /sys/kernel/bypass_charge/bypass_charging'
 ```
 
 Verify the result:
 
 ```sh
-cat /sys/class/power_supply/battery/bypass_charging
+cat /sys/kernel/bypass_charge/bypass_charging
 cat /sys/class/power_supply/battery/status
 cat /sys/class/power_supply/battery/capacity
 ```
@@ -72,13 +79,18 @@ every boot. Optional boot hook without this module: if your root manager runs
 
 ```sh
 #!/system/bin/sh
-NODE=/sys/class/power_supply/battery/bypass_charging
+NODE_NEW=/sys/kernel/bypass_charge/bypass_charging
+NODE_OLD=/sys/class/power_supply/battery/bypass_charging
 i=0
-while [ ! -e "$NODE" ] && [ "$i" -lt 30 ]; do
+while [ ! -e "$NODE_NEW" ] && [ ! -e "$NODE_OLD" ] && [ "$i" -lt 30 ]; do
   sleep 1
   i=$((i + 1))
 done
-[ -e "$NODE" ] && echo 1 > "$NODE"
+if [ -e "$NODE_NEW" ]; then
+  echo 1 > "$NODE_NEW"
+elif [ -e "$NODE_OLD" ]; then
+  echo 1 > "$NODE_OLD"
+fi
 ```
 
 ## WebUI

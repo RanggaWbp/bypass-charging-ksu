@@ -1,7 +1,11 @@
 import './material.js';
 import { MESSAGES, RTL_LOCALES } from './locales.js';
 
-const NODE = '/sys/class/power_supply/battery/bypass_charging';
+const NODES = [
+  '/sys/kernel/bypass_charge/bypass_charging',
+  '/sys/class/power_supply/battery/bypass_charging',
+];
+const NODE_LIST = NODES.map((n) => `'${n}'`).join(' ');
 const BATTERY_STATUS = '/sys/class/power_supply/battery/status';
 const BATTERY_CAPACITY = '/sys/class/power_supply/battery/capacity';
 const STATE_DIR = '/data/adb/bypass-charging';
@@ -66,10 +70,14 @@ let seq = 0;
 let toastTimer;
 
 const STATUS_CMD = [
-  `node=${NODE}`,
-  'if [ -e "$node" ]; then',
+  `for node in ${NODE_LIST}; do`,
+  '  [ -e "$node" ] && break',
+  '  node=',
+  'done',
+  'if [ -n "$node" ]; then',
   "  printf 'supported=1\\n'",
   "  printf 'bypass=%s\\n' \"$(cat \"$node\" 2>/dev/null)\"",
+  "  printf 'node_path=%s\\n' \"$node\"",
   `  printf 'battery_status=%s\\n' "$(cat ${BATTERY_STATUS} 2>/dev/null)"`,
   `  printf 'capacity=%s\\n' "$(cat ${BATTERY_CAPACITY} 2>/dev/null)"`,
   'else',
@@ -80,8 +88,11 @@ const STATUS_CMD = [
 function writeCommand(enable) {
   const value = enable ? '1' : '0';
   return [
-    `node=${NODE}`,
-    '[ -e "$node" ] || { echo "Node bypass tidak ditemukan." >&2; exit 2; }',
+    `for node in ${NODE_LIST}; do`,
+    '  [ -e "$node" ] && break',
+    '  node=',
+    'done',
+    '[ -n "$node" ] || { echo "Node bypass tidak ditemukan." >&2; exit 2; }',
     `echo ${value} > "$node" 2>/dev/null || { echo "Gagal menulis node bypass." >&2; exit 3; }`,
     `mkdir -p ${STATE_DIR} 2>/dev/null || { echo "Gagal membuat direktori state." >&2; exit 4; }`,
     `echo ${value} > ${STATE_FILE} 2>/dev/null || { echo "Gagal menyimpan state boot." >&2; exit 5; }`,

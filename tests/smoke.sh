@@ -55,25 +55,45 @@ trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$TMP/data"
 
 sed \
-  -e "s|/sys/class/power_supply/battery/bypass_charging|$TMP/node|" \
+  -e "s|/sys/kernel/bypass_charge/bypass_charging|$TMP/new-node|" \
+  -e "s|/sys/class/power_supply/battery/bypass_charging|$TMP/old-node|" \
   -e "s|/data/adb/bypass-charging|$TMP/data|" \
   "$MOD/service.sh" > "$TMP/service-test.sh"
 
-printf '7' > "$TMP/node"
+# old fallback node still works
+printf '7' > "$TMP/old-node"
 sh "$TMP/service-test.sh"
-[ "$(cat "$TMP/node")" = "7" ] || fail "service changed node without saved state"
+[ "$(cat "$TMP/old-node")" = '7' ] || fail "service changed old node without saved state"
 
 printf '1' > "$TMP/data/state"
 sh "$TMP/service-test.sh"
-[ "$(cat "$TMP/node")" = "1" ] || fail "service did not apply state 1"
+[ "$(cat "$TMP/old-node")" = '1' ] || fail "service did not apply state 1 to old node"
 
 printf '0' > "$TMP/data/state"
 sh "$TMP/service-test.sh"
-[ "$(cat "$TMP/node")" = "0" ] || fail "service did not apply state 0"
+[ "$(cat "$TMP/old-node")" = '0' ] || fail "service did not apply state 0 to old node"
 
 printf '2' > "$TMP/data/state"
 sh "$TMP/service-test.sh"
-[ "$(cat "$TMP/node")" = "0" ] || fail "service applied invalid state"
+[ "$(cat "$TMP/old-node")" = '0' ] || fail "service applied invalid state"
+
+# new node preferred when both exist
+printf '0' > "$TMP/old-node"
+printf '1' > "$TMP/new-node"
+printf '1' > "$TMP/data/state"
+sh "$TMP/service-test.sh"
+[ "$(cat "$TMP/new-node")" = '1' ] || fail "service did not apply state to new node"
+[ "$(cat "$TMP/old-node")" = '0' ] || fail "service touched old node when new node exists"
+
+printf '0' > "$TMP/data/state"
+sh "$TMP/service-test.sh"
+[ "$(cat "$TMP/new-node")" = '0' ] || fail "service did not apply state 0 to new node"
+
+# new node alone
+rm -f "$TMP/old-node"
+printf '1' > "$TMP/data/state"
+sh "$TMP/service-test.sh"
+[ "$(cat "$TMP/new-node")" = '1' ] || fail "service did not apply state 1 to new node"
 
 if grep -RIn ' $' "$MOD" >/dev/null 2>&1; then
   fail "trailing whitespace in module"

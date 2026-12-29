@@ -1,6 +1,7 @@
 #!/system/bin/sh
 
-NODE=/sys/class/power_supply/battery/bypass_charging
+NODE_NEW=/sys/kernel/bypass_charge/bypass_charging
+NODE_OLD=/sys/class/power_supply/battery/bypass_charging
 STATE=/data/adb/bypass-charging/state
 
 [ -f "$STATE" ] || exit 0
@@ -11,11 +12,18 @@ case "$value" in
 esac
 
 i=0
-while [ ! -e "$NODE" ] && [ "$i" -lt 30 ]; do
+while [ ! -e "$NODE_NEW" ] && [ ! -e "$NODE_OLD" ] && [ "$i" -lt 30 ]; do
   sleep 1
   i=$((i + 1))
 done
 
-[ -e "$NODE" ] || exit 0
+if [ -e "$NODE_NEW" ]; then
+  NODE=$NODE_NEW
+elif [ -e "$NODE_OLD" ]; then
+  NODE=$NODE_OLD
+else
+  exit 0
+fi
+
 echo "$value" > "$NODE" 2>/dev/null
 exit 0

@@ -55,9 +55,9 @@ let langPref = readSetting(LANG_KEY, 'system');
 if (langPref !== 'system' && !Object.prototype.hasOwnProperty.call(MESSAGES, langPref)) {
   langPref = 'system';
 }
-let colorPref = readSetting(COLOR_KEY, 'orange');
+let colorPref = readSetting(COLOR_KEY, 'monet');
 if (!Object.prototype.hasOwnProperty.call(PALETTES, colorPref)) {
-  colorPref = 'orange';
+  colorPref = 'monet';
 }
 let bgPref = readSetting(BG_KEY, 'default');
 if (!Object.prototype.hasOwnProperty.call(BACKGROUNDS, bgPref)) {

@@ -135,10 +135,10 @@ fi
 - Settings dialog (gear icon) lets you change:
   - **Language** — default is **Follow system** (`navigator.language`);
     any bundled locale can be picked manually.
-  - **Color** — six seed palettes (orange, blue, green, purple, pink, teal)
-    plus **Monet**, which inherits the KernelSU Manager's Material 3 dynamic
-    palette through `/internal/colors.css` and falls back to the default
-    orange palette when the manager does not provide it.
+  - **Color** — **Monet** is the default: it inherits the KernelSU Manager's
+    Material 3 dynamic palette through `/internal/colors.css` and falls back
+    to the orange palette when the manager does not provide it. Six manual
+    seed palettes are also available (orange, blue, green, purple, pink, teal).
   - **Background** — six surface tints (default, neutral, blue, green,
     purple, pink).
   Preferences are stored in `localStorage` and applied on next open.

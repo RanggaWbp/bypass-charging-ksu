@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.5
+
+- Auto-refresh capacity, charging status, temperature, current, and node state
+  every second while the WebUI is open.
+- Pause polling while a write is in progress or the page is hidden, and
+  refresh immediately when the page becomes visible again.
+
 ## v1.0.4
 
 - Show battery temperature (`/sys/class/power_supply/battery/temp`, 0.1 °C)

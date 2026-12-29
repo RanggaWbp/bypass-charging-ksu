@@ -13,6 +13,7 @@ const STATE_FILE = `${STATE_DIR}/state`;
 
 const LANG_KEY = 'bp.lang';
 const COLOR_KEY = 'bp.color';
+const BG_KEY = 'bp.bg';
 
 const PALETTES = {
   orange: { h: 25, s: 85, label: 'colorOrange' },
@@ -21,6 +22,15 @@ const PALETTES = {
   purple: { h: 280, s: 65, label: 'colorPurple' },
   pink: { h: 330, s: 70, label: 'colorPink' },
   teal: { h: 178, s: 60, label: 'colorTeal' },
+};
+
+const BACKGROUNDS = {
+  default: { h: 25, s: 60, label: 'bgDefault' },
+  neutral: { h: 0, s: 0, label: 'bgNeutral' },
+  blue: { h: 218, s: 28, label: 'colorBlue' },
+  green: { h: 142, s: 22, label: 'colorGreen' },
+  purple: { h: 280, s: 26, label: 'colorPurple' },
+  pink: { h: 330, s: 28, label: 'colorPink' },
 };
 
 function readSetting(key, fallback) {
@@ -47,6 +57,10 @@ if (langPref !== 'system' && !Object.prototype.hasOwnProperty.call(MESSAGES, lan
 let colorPref = readSetting(COLOR_KEY, 'orange');
 if (!Object.prototype.hasOwnProperty.call(PALETTES, colorPref)) {
   colorPref = 'orange';
+}
+let bgPref = readSetting(BG_KEY, 'default');
+if (!Object.prototype.hasOwnProperty.call(BACKGROUNDS, bgPref)) {
+  bgPref = 'default';
 }
 
 function systemLocale() {
@@ -110,6 +124,44 @@ function applyPalette(name) {
 
 applyPalette(colorPref);
 
+function applyBackground(name) {
+  const root = document.documentElement;
+  const vars = [
+    '--md-sys-color-surface', '--md-sys-color-on-surface',
+    '--md-sys-color-surface-variant', '--md-sys-color-on-surface-variant',
+    '--md-sys-color-outline', '--md-sys-color-outline-variant',
+    '--md-sys-color-surface-container-lowest', '--md-sys-color-surface-container-low',
+    '--md-sys-color-surface-container', '--md-sys-color-surface-container-high',
+    '--md-sys-color-surface-container-highest', '--md-sys-color-surface-dim',
+    '--md-sys-color-surface-bright', '--md-sys-color-inverse-surface',
+    '--md-sys-color-inverse-on-surface',
+  ];
+  const preset = BACKGROUNDS[name];
+  if (!preset || name === 'default') {
+    vars.forEach((v) => root.style.removeProperty(v));
+    return;
+  }
+  const { h, s } = preset;
+  const set = (n, light, dark) => root.style.setProperty(`--md-sys-color-${n}`, `light-dark(${light}, ${dark})`);
+  set('surface', `hsl(${h} ${s}% 97%)`, `hsl(${h} ${Math.round(s * 0.6)}% 10%)`);
+  set('on-surface', `hsl(${h} ${Math.min(s, 18)}% 12%)`, `hsl(${h} ${Math.min(s, 14)}% 90%)`);
+  set('surface-variant', `hsl(${h} ${s}% 90%)`, `hsl(${h} ${Math.round(s * 0.7)}% 30%)`);
+  set('on-surface-variant', `hsl(${h} ${Math.min(s, 14)}% 33%)`, `hsl(${h} ${Math.min(s, 12)}% 80%)`);
+  set('outline', `hsl(${h} ${Math.min(s, 12)}% 52%)`, `hsl(${h} ${Math.min(s, 10)}% 62%)`);
+  set('outline-variant', `hsl(${h} ${Math.round(s * 0.7)}% 82%)`, `hsl(${h} ${Math.round(s * 0.7)}% 30%)`);
+  set('surface-container-lowest', `hsl(${h} ${s}% 99%)`, `hsl(${h} ${Math.round(s * 0.7)}% 7%)`);
+  set('surface-container-low', `hsl(${h} ${s}% 96%)`, `hsl(${h} ${Math.round(s * 0.7)}% 12%)`);
+  set('surface-container', `hsl(${h} ${s}% 94%)`, `hsl(${h} ${Math.round(s * 0.7)}% 14%)`);
+  set('surface-container-high', `hsl(${h} ${s}% 92%)`, `hsl(${h} ${Math.round(s * 0.7)}% 18%)`);
+  set('surface-container-highest', `hsl(${h} ${s}% 90%)`, `hsl(${h} ${Math.round(s * 0.7)}% 22%)`);
+  set('surface-dim', `hsl(${h} ${s}% 86%)`, `hsl(${h} ${Math.round(s * 0.6)}% 10%)`);
+  set('surface-bright', `hsl(${h} ${s}% 99%)`, `hsl(${h} ${Math.round(s * 0.7)}% 26%)`);
+  set('inverse-surface', `hsl(${h} ${Math.min(s, 12)}% 20%)`, `hsl(${h} ${Math.min(s, 12)}% 90%)`);
+  set('inverse-on-surface', `hsl(${h} ${s}% 95%)`, `hsl(${h} ${Math.min(s, 14)}% 20%)`);
+}
+
+applyBackground(bgPref);
+
 const ui = {
   card: document.getElementById('controlCard'),
   switch: document.getElementById('bypassSwitch'),
@@ -126,6 +178,7 @@ const ui = {
   settingsDone: document.getElementById('settingsDone'),
   languageSelect: document.getElementById('languageSelect'),
   colorSwatches: document.getElementById('colorSwatches'),
+  backgroundSwatches: document.getElementById('backgroundSwatches'),
 };
 
 function languageName(code) {
@@ -140,17 +193,20 @@ function languageName(code) {
 function buildLanguageSelect() {
   if (!ui.languageSelect) return;
   ui.languageSelect.innerHTML = '';
-  const systemOption = document.createElement('md-select-option');
-  systemOption.value = 'system';
-  systemOption.setAttribute('headline', t('languageSystem'));
-  if (langPref === 'system') systemOption.selected = true;
-  ui.languageSelect.appendChild(systemOption);
-  for (const code of Object.keys(MESSAGES)) {
+  const addOption = (value, label, selected) => {
     const option = document.createElement('md-select-option');
-    option.value = code;
-    option.setAttribute('headline', languageName(code));
-    if (langPref === code) option.selected = true;
+    option.value = value;
+    option.setAttribute('headline', label);
+    const text = document.createElement('span');
+    text.setAttribute('slot', 'headline');
+    text.textContent = label;
+    option.appendChild(text);
+    if (selected) option.selected = true;
     ui.languageSelect.appendChild(option);
+  };
+  addOption('system', t('languageSystem'), langPref === 'system');
+  for (const code of Object.keys(MESSAGES)) {
+    addOption(code, languageName(code), langPref === code);
   }
   ui.languageSelect.value = langPref;
 }
@@ -180,6 +236,31 @@ function buildColorSwatches() {
   }
 }
 
+function buildBackgroundSwatches() {
+  if (!ui.backgroundSwatches) return;
+  ui.backgroundSwatches.innerHTML = '';
+  for (const [name, preset] of Object.entries(BACKGROUNDS)) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'swatch bg';
+    btn.dataset.bg = name;
+    btn.setAttribute('role', 'radio');
+    btn.setAttribute('aria-checked', name === bgPref ? 'true' : 'false');
+    btn.setAttribute('aria-label', t(preset.label));
+    btn.title = t(preset.label);
+    btn.style.setProperty('--sw-h', preset.h);
+    btn.style.setProperty('--sw-s', `${preset.s}%`);
+    btn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>';
+    btn.addEventListener('click', () => {
+      bgPref = name;
+      writeSetting(BG_KEY, name);
+      applyBackground(name);
+      buildBackgroundSwatches();
+    });
+    ui.backgroundSwatches.appendChild(btn);
+  }
+}
+
 function applyStaticTranslations() {
   document.documentElement.lang = locale;
   document.documentElement.dir = RTL_LOCALES.includes(locale) ? 'rtl' : 'ltr';
@@ -206,6 +287,7 @@ function setLanguage(pref) {
   locale = langPref === 'system' ? systemLocale() : langPref;
   buildLanguageSelect();
   buildColorSwatches();
+  buildBackgroundSwatches();
   applyStaticTranslations();
   if (lastFields) renderStatus(lastFields);
   else if (lastError) renderError(lastError.titleKey, lastError.detailKey, lastError.detail);
@@ -213,6 +295,7 @@ function setLanguage(pref) {
 
 buildLanguageSelect();
 buildColorSwatches();
+buildBackgroundSwatches();
 applyStaticTranslations();
 
 const bridge = typeof ksu !== 'undefined' && typeof ksu.exec === 'function';

@@ -60,7 +60,10 @@ export const MESSAGES = {
     "colorGreen": "Hijau",
     "colorPurple": "Ungu",
     "colorPink": "Merah muda",
-    "colorTeal": "Hijau toska"
+    "colorTeal": "Hijau toska",
+    "background": "Latar",
+    "bgDefault": "Bawaan",
+    "bgNeutral": "Netral"
   },
   "en": {
     "heroCopy": "USB power stays on. Battery charging is held at the kernel level.",
@@ -122,7 +125,10 @@ export const MESSAGES = {
     "colorGreen": "Green",
     "colorPurple": "Purple",
     "colorPink": "Pink",
-    "colorTeal": "Teal"
+    "colorTeal": "Teal",
+    "background": "Background",
+    "bgDefault": "Default",
+    "bgNeutral": "Neutral"
   },
   "ar": {
     "heroCopy": "تظل طاقة USB قيد التشغيل. يتم شحن البطارية على مستوى النواة.",
@@ -184,7 +190,10 @@ export const MESSAGES = {
     "colorGreen": "أخضر",
     "colorPurple": "بنفسجي",
     "colorPink": "وردي",
-    "colorTeal": "أزرق مخضر"
+    "colorTeal": "أزرق مخضر",
+    "background": "الخلفية",
+    "bgDefault": "افتراضي",
+    "bgNeutral": "محايد"
   },
   "az": {
     "heroCopy": "USB gücü açıq qalır. Batareyanın doldurulması nüvə səviyyəsində aparılır.",
@@ -246,7 +255,10 @@ export const MESSAGES = {
     "colorGreen": "Yaşıl",
     "colorPurple": "Bənövşəyi",
     "colorPink": "Çəhrayı",
-    "colorTeal": "Firuzəyi"
+    "colorTeal": "Firuzəyi",
+    "background": "Fon",
+    "bgDefault": "İlkin",
+    "bgNeutral": "Neytral"
   },
   "be": {
     "heroCopy": "USB power stays on. Зарадка батарэі праводзіцца на ўзроўні ядра.",
@@ -308,7 +320,10 @@ export const MESSAGES = {
     "colorGreen": "Зялёны",
     "colorPurple": "Фіялетавы",
     "colorPink": "Ружовы",
-    "colorTeal": "Бірузовы"
+    "colorTeal": "Бірузовы",
+    "background": "Фон",
+    "bgDefault": "Стандартны",
+    "bgNeutral": "Нейтральны"
   },
   "bn": {
     "heroCopy": "ইউএসবি পাওয়ার চালু থাকে। ব্যাটারি চার্জিং কার্নেল স্তরে অনুষ্ঠিত হয়।",
@@ -370,7 +385,10 @@ export const MESSAGES = {
     "colorGreen": "সবুজ",
     "colorPurple": "বেগুনি",
     "colorPink": "গোলাপি",
-    "colorTeal": "টিল"
+    "colorTeal": "টিল",
+    "background": "পটভূমি",
+    "bgDefault": "ডিফল্ট",
+    "bgNeutral": "নিরপেক্ষ"
   },
   "bs": {
     "heroCopy": "USB napajanje ostaje uključeno. Punjenje baterije se održava na nivou kernela.",
@@ -432,7 +450,10 @@ export const MESSAGES = {
     "colorGreen": "Zelena",
     "colorPurple": "Ljubičasta",
     "colorPink": "Ružičasta",
-    "colorTeal": "Tirkizna"
+    "colorTeal": "Tirkizna",
+    "background": "Pozadina",
+    "bgDefault": "Zadano",
+    "bgNeutral": "Neutralno"
   },
   "da": {
     "heroCopy": "USB-strømmen forbliver tændt. Batteriopladning holdes på kerneniveau.",
@@ -494,7 +515,10 @@ export const MESSAGES = {
     "colorGreen": "Grøn",
     "colorPurple": "Lilla",
     "colorPink": "Lyserød",
-    "colorTeal": "Turkis"
+    "colorTeal": "Turkis",
+    "background": "Baggrund",
+    "bgDefault": "Standard",
+    "bgNeutral": "Neutral"
   },
   "de": {
     "heroCopy": "Die USB-Stromversorgung bleibt eingeschaltet. Die Batterieladung erfolgt auf Kernel-Ebene.",
@@ -556,7 +580,10 @@ export const MESSAGES = {
     "colorGreen": "Grün",
     "colorPurple": "Violett",
     "colorPink": "Rosa",
-    "colorTeal": "Türkis"
+    "colorTeal": "Türkis",
+    "background": "Hintergrund",
+    "bgDefault": "Standard",
+    "bgNeutral": "Neutral"
   },
   "es": {
     "heroCopy": "La alimentación USB permanece encendida. La carga de la batería se realiza a nivel del kernel.",
@@ -618,7 +645,10 @@ export const MESSAGES = {
     "colorGreen": "Verde",
     "colorPurple": "Morado",
     "colorPink": "Rosa",
-    "colorTeal": "Verde azulado"
+    "colorTeal": "Verde azulado",
+    "background": "Fondo",
+    "bgDefault": "Predeterminado",
+    "bgNeutral": "Neutro"
   },
   "et": {
     "heroCopy": "USB-toide jääb sisse. Aku laadimine toimub kerneli tasemel.",
@@ -680,7 +710,10 @@ export const MESSAGES = {
     "colorGreen": "Roheline",
     "colorPurple": "Lilla",
     "colorPink": "Roosa",
-    "colorTeal": "Sinine-roheline"
+    "colorTeal": "Sinine-roheline",
+    "background": "Taust",
+    "bgDefault": "Vaikimisi",
+    "bgNeutral": "Neutraalne"
   },
   "fa": {
     "heroCopy": "برق USB روشن می ماند. شارژ باتری در سطح هسته انجام می شود.",
@@ -742,7 +775,10 @@ export const MESSAGES = {
     "colorGreen": "سبز",
     "colorPurple": "بنفش",
     "colorPink": "صورتی",
-    "colorTeal": "سبزآبی"
+    "colorTeal": "سبزآبی",
+    "background": "پس‌زمینه",
+    "bgDefault": "پیش‌فرض",
+    "bgNeutral": "خنثی"
   },
   "fil": {
     "heroCopy": "Nananatiling naka-on ang USB power. Ang pag-charge ng baterya ay gaganapin sa antas ng kernel.",
@@ -804,7 +840,10 @@ export const MESSAGES = {
     "colorGreen": "Berde",
     "colorPurple": "Lila",
     "colorPink": "Rosas",
-    "colorTeal": "Teal"
+    "colorTeal": "Teal",
+    "background": "Background",
+    "bgDefault": "Default",
+    "bgNeutral": "Neutral"
   },
   "fr": {
     "heroCopy": "L'alimentation USB reste allumée. Le chargement de la batterie est effectué au niveau du noyau.",
@@ -866,7 +905,10 @@ export const MESSAGES = {
     "colorGreen": "Vert",
     "colorPurple": "Violet",
     "colorPink": "Rose",
-    "colorTeal": "Sarcelle"
+    "colorTeal": "Sarcelle",
+    "background": "Arrière-plan",
+    "bgDefault": "Par défaut",
+    "bgNeutral": "Neutre"
   },
   "gl": {
     "heroCopy": "A alimentación USB permanece acesa. A carga da batería mantense a nivel do núcleo.",
@@ -928,7 +970,10 @@ export const MESSAGES = {
     "colorGreen": "Verde",
     "colorPurple": "Morado",
     "colorPink": "Rosa",
-    "colorTeal": "Verde azulado"
+    "colorTeal": "Verde azulado",
+    "background": "Fondo",
+    "bgDefault": "Predeterminado",
+    "bgNeutral": "Neutro"
   },
   "he": {
     "heroCopy": "מתח USB נשאר דולק. טעינת הסוללה מתקיימת ברמת הקרנל.",
@@ -990,7 +1035,10 @@ export const MESSAGES = {
     "colorGreen": "ירוק",
     "colorPurple": "סגול",
     "colorPink": "ורוד",
-    "colorTeal": "טורקיז"
+    "colorTeal": "טורקיז",
+    "background": "רקע",
+    "bgDefault": "ברירת מחדל",
+    "bgNeutral": "ניטרלי"
   },
   "hi": {
     "heroCopy": "USB पॉवर चालू रहता है. बैटरी चार्जिंग को कर्नेल स्तर पर रखा जाता है।",
@@ -1052,7 +1100,10 @@ export const MESSAGES = {
     "colorGreen": "हरा",
     "colorPurple": "बैंगनी",
     "colorPink": "गुलाबी",
-    "colorTeal": "टील"
+    "colorTeal": "टील",
+    "background": "पृष्ठभूमि",
+    "bgDefault": "डिफ़ॉल्ट",
+    "bgNeutral": "तटस्थ"
   },
   "hr": {
     "heroCopy": "USB napajanje ostaje uključeno. Punjenje baterije održava se na razini kernela.",
@@ -1114,7 +1165,10 @@ export const MESSAGES = {
     "colorGreen": "Zelena",
     "colorPurple": "Ljubičasta",
     "colorPink": "Ružičasta",
-    "colorTeal": "Tirkizna"
+    "colorTeal": "Tirkizna",
+    "background": "Pozadina",
+    "bgDefault": "Zadano",
+    "bgNeutral": "Neutralno"
   },
   "hu": {
     "heroCopy": "Az USB táp bekapcsolva marad. Az akkumulátor töltése a kernel szintjén történik.",
@@ -1176,7 +1230,10 @@ export const MESSAGES = {
     "colorGreen": "Zöld",
     "colorPurple": "Lila",
     "colorPink": "Rózsaszín",
-    "colorTeal": "Zöldeskék"
+    "colorTeal": "Zöldeskék",
+    "background": "Háttér",
+    "bgDefault": "Alapértelmezett",
+    "bgNeutral": "Semleges"
   },
   "it": {
     "heroCopy": "L'alimentazione USB rimane attiva. La ricarica della batteria viene effettuata a livello del kernel.",
@@ -1238,7 +1295,10 @@ export const MESSAGES = {
     "colorGreen": "Verde",
     "colorPurple": "Viola",
     "colorPink": "Rosa",
-    "colorTeal": "Verde acqua"
+    "colorTeal": "Verde acqua",
+    "background": "Sfondo",
+    "bgDefault": "Predefinito",
+    "bgNeutral": "Neutro"
   },
   "ja": {
     "heroCopy": "USB電源はオンのままです。バッテリーの充電はカーネル レベルで保持されます。",
@@ -1300,7 +1360,10 @@ export const MESSAGES = {
     "colorGreen": "グリーン",
     "colorPurple": "パープル",
     "colorPink": "ピンク",
-    "colorTeal": "ティール"
+    "colorTeal": "ティール",
+    "background": "背景",
+    "bgDefault": "デフォルト",
+    "bgNeutral": "ニュートラル"
   },
   "kn": {
     "heroCopy": "USB ಪವರ್ ಆನ್ ಆಗಿರುತ್ತದೆ. ಬ್ಯಾಟರಿ ಚಾರ್ಜಿಂಗ್ ಅನ್ನು ಕರ್ನಲ್ ಮಟ್ಟದಲ್ಲಿ ನಡೆಸಲಾಗುತ್ತದೆ.",
@@ -1362,7 +1425,10 @@ export const MESSAGES = {
     "colorGreen": "ಹಸಿರು",
     "colorPurple": "ನೇರಳೆ",
     "colorPink": "ಗುಲಾಬಿ",
-    "colorTeal": "ಟೀಲ್"
+    "colorTeal": "ಟೀಲ್",
+    "background": "ಹಿನ್ನೆಲೆ",
+    "bgDefault": "ಡಿಫಾಲ್ಟ್",
+    "bgNeutral": "ತಟಸ್ಥ"
   },
   "ko": {
     "heroCopy": "USB 전원은 계속 켜져 있습니다. 배터리 충전은 커널 수준에서 유지됩니다.",
@@ -1424,7 +1490,10 @@ export const MESSAGES = {
     "colorGreen": "초록색",
     "colorPurple": "보라색",
     "colorPink": "분홍색",
-    "colorTeal": "청록색"
+    "colorTeal": "청록색",
+    "background": "배경",
+    "bgDefault": "기본",
+    "bgNeutral": "중립"
   },
   "lt": {
     "heroCopy": "USB maitinimas lieka įjungtas. Akumuliatoriaus įkrovimas vyksta branduolio lygyje.",
@@ -1486,7 +1555,10 @@ export const MESSAGES = {
     "colorGreen": "Žalia",
     "colorPurple": "Violetinė",
     "colorPink": "Rožinė",
-    "colorTeal": "Žaliai melsva"
+    "colorTeal": "Žaliai melsva",
+    "background": "Fonas",
+    "bgDefault": "Numatytoji",
+    "bgNeutral": "Neutrali"
   },
   "lv": {
     "heroCopy": "USB barošana paliek ieslēgta. Akumulatora uzlāde notiek kodola līmenī.",
@@ -1548,7 +1620,10 @@ export const MESSAGES = {
     "colorGreen": "Zaļš",
     "colorPurple": "Violets",
     "colorPink": "Rozā",
-    "colorTeal": "Zaļi zilgans"
+    "colorTeal": "Zaļi zilgans",
+    "background": "Fons",
+    "bgDefault": "Noklusējums",
+    "bgNeutral": "Neitrāls"
   },
   "mr": {
     "heroCopy": "USB पॉवर चालू राहते. बॅटरी चार्जिंग कर्नल स्तरावर आयोजित केले जाते.",
@@ -1610,7 +1685,10 @@ export const MESSAGES = {
     "colorGreen": "हिरवा",
     "colorPurple": "जांभळा",
     "colorPink": "गुलाबी",
-    "colorTeal": "टील"
+    "colorTeal": "टील",
+    "background": "पार्श्वभूमी",
+    "bgDefault": "डीफॉल्ट",
+    "bgNeutral": "तटस्थ"
   },
   "ms": {
     "heroCopy": "Kuasa USB kekal dihidupkan. Pengecasan bateri diadakan pada tahap kernel.",
@@ -1672,7 +1750,10 @@ export const MESSAGES = {
     "colorGreen": "Hijau",
     "colorPurple": "Ungu",
     "colorPink": "Merah jambu",
-    "colorTeal": "Teal"
+    "colorTeal": "Teal",
+    "background": "Latar belakang",
+    "bgDefault": "Lalai",
+    "bgNeutral": "Neutral"
   },
   "nl": {
     "heroCopy": "USB-voeding blijft ingeschakeld. Het opladen van de batterij vindt plaats op kernelniveau.",
@@ -1734,7 +1815,10 @@ export const MESSAGES = {
     "colorGreen": "Groen",
     "colorPurple": "Paars",
     "colorPink": "Roze",
-    "colorTeal": "Turkoois"
+    "colorTeal": "Turkoois",
+    "background": "Achtergrond",
+    "bgDefault": "Standaard",
+    "bgNeutral": "Neutraal"
   },
   "pl": {
     "heroCopy": "Zasilanie USB pozostaje włączone. Ładowanie baterii odbywa się na poziomie jądra.",
@@ -1796,7 +1880,10 @@ export const MESSAGES = {
     "colorGreen": "Zielony",
     "colorPurple": "Fioletowy",
     "colorPink": "Różowy",
-    "colorTeal": "Turkusowy"
+    "colorTeal": "Turkusowy",
+    "background": "Tło",
+    "bgDefault": "Domyślny",
+    "bgNeutral": "Neutralny"
   },
   "pt": {
     "heroCopy": "A alimentação USB permanece ligada. O carregamento da bateria é realizado no nível do kernel.",
@@ -1858,7 +1945,10 @@ export const MESSAGES = {
     "colorGreen": "Verde",
     "colorPurple": "Roxo",
     "colorPink": "Rosa",
-    "colorTeal": "Verde-azulado"
+    "colorTeal": "Verde-azulado",
+    "background": "Fundo",
+    "bgDefault": "Predefinido",
+    "bgNeutral": "Neutro"
   },
   "pt-BR": {
     "heroCopy": "A alimentação USB permanece ligada. O carregamento da bateria é realizado no nível do kernel.",
@@ -1920,7 +2010,10 @@ export const MESSAGES = {
     "colorGreen": "Verde",
     "colorPurple": "Roxo",
     "colorPink": "Rosa",
-    "colorTeal": "Verde-azulado"
+    "colorTeal": "Verde-azulado",
+    "background": "Fundo",
+    "bgDefault": "Padrão",
+    "bgNeutral": "Neutro"
   },
   "ro": {
     "heroCopy": "Alimentarea USB rămâne pornită. Încărcarea bateriei este menținută la nivelul nucleului.",
@@ -1982,7 +2075,10 @@ export const MESSAGES = {
     "colorGreen": "Verde",
     "colorPurple": "Violet",
     "colorPink": "Roz",
-    "colorTeal": "Turcoaz"
+    "colorTeal": "Turcoaz",
+    "background": "Fundal",
+    "bgDefault": "Implicit",
+    "bgNeutral": "Neutru"
   },
   "ru": {
     "heroCopy": "Питание USB остается включенным. Зарядка аккумулятора проводится на уровне ядра.",
@@ -2044,7 +2140,10 @@ export const MESSAGES = {
     "colorGreen": "Зелёный",
     "colorPurple": "Фиолетовый",
     "colorPink": "Розовый",
-    "colorTeal": "Бирюзовый"
+    "colorTeal": "Бирюзовый",
+    "background": "Фон",
+    "bgDefault": "По умолчанию",
+    "bgNeutral": "Нейтральный"
   },
   "sl": {
     "heroCopy": "USB napajanje ostane vključeno. Polnjenje baterije poteka na ravni jedra.",
@@ -2106,7 +2205,10 @@ export const MESSAGES = {
     "colorGreen": "Zelena",
     "colorPurple": "Vijolična",
     "colorPink": "Roza",
-    "colorTeal": "Turkizna"
+    "colorTeal": "Turkizna",
+    "background": "Ozadje",
+    "bgDefault": "Privzeto",
+    "bgNeutral": "Nevtralno"
   },
   "sr": {
     "heroCopy": "УСБ напајање остаје укључено. Пуњење батерије се одржава на нивоу кернела.",
@@ -2168,7 +2270,10 @@ export const MESSAGES = {
     "colorGreen": "Зелена",
     "colorPurple": "Љубичаста",
     "colorPink": "Ружичаста",
-    "colorTeal": "Тириз"
+    "colorTeal": "Тириз",
+    "background": "Позадина",
+    "bgDefault": "Подразумевано",
+    "bgNeutral": "Неутрално"
   },
   "te": {
     "heroCopy": "USB పవర్ ఆన్‌లో ఉంటుంది. బ్యాటరీ ఛార్జింగ్ కెర్నల్ స్థాయిలో నిర్వహించబడుతుంది.",
@@ -2230,7 +2335,10 @@ export const MESSAGES = {
     "colorGreen": "ఆకుపచ్చ",
     "colorPurple": "ఊదా",
     "colorPink": "గులాబీ",
-    "colorTeal": "టీల్"
+    "colorTeal": "టీల్",
+    "background": "నేపథ్యం",
+    "bgDefault": "డిఫాల్ట్",
+    "bgNeutral": "తటస్థం"
   },
   "th": {
     "heroCopy": "ไฟ USB ยังคงเปิดอยู่ การชาร์จแบตเตอรี่จะอยู่ที่ระดับเคอร์เนล",
@@ -2292,7 +2400,10 @@ export const MESSAGES = {
     "colorGreen": "เขียว",
     "colorPurple": "ม่วง",
     "colorPink": "ชมพู",
-    "colorTeal": "เขียวน้ำทะเล"
+    "colorTeal": "เขียวน้ำทะเล",
+    "background": "พื้นหลัง",
+    "bgDefault": "ค่าเริ่มต้น",
+    "bgNeutral": "เป็นกลาง"
   },
   "tk": {
     "heroCopy": "USB güýji saklanýar. Batareýa zarýad bermek ýadro derejesinde geçirilýär.",
@@ -2354,7 +2465,10 @@ export const MESSAGES = {
     "colorGreen": "Ýaşyl",
     "colorPurple": "Gyrmyzy",
     "colorPink": "Gülgüne",
-    "colorTeal": "Firuza"
+    "colorTeal": "Firuza",
+    "background": "Fon",
+    "bgDefault": "Başdaky",
+    "bgNeutral": "Nýtral"
   },
   "tr": {
     "heroCopy": "USB gücü açık kalır. Pil şarjı çekirdek seviyesinde tutulur.",
@@ -2416,7 +2530,10 @@ export const MESSAGES = {
     "colorGreen": "Yeşil",
     "colorPurple": "Mor",
     "colorPink": "Pembe",
-    "colorTeal": "Turkuaz"
+    "colorTeal": "Turkuaz",
+    "background": "Arka plan",
+    "bgDefault": "Varsayılan",
+    "bgNeutral": "Nötr"
   },
   "uk": {
     "heroCopy": "Живлення USB залишається ввімкненим. Зарядка акумулятора проводиться на рівні ядра.",
@@ -2478,7 +2595,10 @@ export const MESSAGES = {
     "colorGreen": "Зелений",
     "colorPurple": "Фіолетовий",
     "colorPink": "Рожевий",
-    "colorTeal": "Бірюзовий"
+    "colorTeal": "Бірюзовий",
+    "background": "Фон",
+    "bgDefault": "Типово",
+    "bgNeutral": "Нейтральний"
   },
   "vi": {
     "heroCopy": "Nguồn USB vẫn bật. Việc sạc pin được giữ ở cấp độ kernel.",
@@ -2540,7 +2660,10 @@ export const MESSAGES = {
     "colorGreen": "Xanh lá",
     "colorPurple": "Tím",
     "colorPink": "Hồng",
-    "colorTeal": "Xanh ngọc"
+    "colorTeal": "Xanh ngọc",
+    "background": "Nền",
+    "bgDefault": "Mặc định",
+    "bgNeutral": "Trung tính"
   },
   "zh-CN": {
     "heroCopy": "USB 电源保持开启状态。电池充电是在内核级别进行的。",
@@ -2602,7 +2725,10 @@ export const MESSAGES = {
     "colorGreen": "绿色",
     "colorPurple": "紫色",
     "colorPink": "粉色",
-    "colorTeal": "青色"
+    "colorTeal": "青色",
+    "background": "背景",
+    "bgDefault": "默认",
+    "bgNeutral": "中性"
   },
   "zh-HK": {
     "heroCopy": "USB 電源可保持開啟。電池充電是在核心層級進行的。",
@@ -2664,7 +2790,10 @@ export const MESSAGES = {
     "colorGreen": "綠色",
     "colorPurple": "紫色",
     "colorPink": "粉紅色",
-    "colorTeal": "青色"
+    "colorTeal": "青色",
+    "background": "背景",
+    "bgDefault": "預設",
+    "bgNeutral": "中性"
   },
   "zh-TW": {
     "heroCopy": "USB 電源可保持開啟。電池充電是在核心層級進行的。",
@@ -2726,7 +2855,10 @@ export const MESSAGES = {
     "colorGreen": "綠色",
     "colorPurple": "紫色",
     "colorPink": "粉紅色",
-    "colorTeal": "青色"
+    "colorTeal": "青色",
+    "background": "背景",
+    "bgDefault": "預設",
+    "bgNeutral": "中性"
   }
 };
 export const RTL_LOCALES = ['ar', 'fa', 'he'];

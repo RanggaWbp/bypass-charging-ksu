@@ -6,6 +6,7 @@
   every second while the WebUI is open.
 - Pause polling while a write is in progress or the page is hidden, and
   refresh immediately when the page becomes visible again.
+- Show current magnitude without a leading minus sign.
 
 ## v1.0.4
 

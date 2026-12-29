@@ -411,7 +411,7 @@ function formatTemperature(raw) {
 function formatCurrent(raw) {
   const n = Number(String(raw ?? '').trim());
   if (!String(raw ?? '').trim() || !Number.isFinite(n)) return '—';
-  const ma = n / 1000;
+  const ma = Math.abs(n) / 1000;
   return Number.isInteger(ma) ? String(ma) : ma.toFixed(1);
 }
 

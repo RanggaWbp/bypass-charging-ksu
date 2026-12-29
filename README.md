@@ -58,32 +58,49 @@ after boot because the kernel voter state resets on reboot.
 
 ## Manual use (without the module)
 
-Requires root (`su`); the sysfs node is root-only (`0644`). Examples below use
-`/sys/kernel/bypass_charge/bypass_charging`; on kernels exposing the old path,
-use `/sys/class/power_supply/battery/bypass_charging` instead.
+Requires root (`su`); the sysfs nodes are root-only (`0644`). Your kernel may
+expose either node:
 
-Check current state (`1` = aktif, `0` = nonaktif):
+- `/sys/kernel/bypass_charge/bypass_charging` (preferred)
+- `/sys/class/power_supply/battery/bypass_charging` (fallback)
+
+Use whichever path exists on your device:
+
+```sh
+NODE=/sys/kernel/bypass_charge/bypass_charging
+[ -e "$NODE" ] || NODE=/sys/class/power_supply/battery/bypass_charging
+```
+
+Check current state (`1` = enabled, `0` = disabled):
 
 ```sh
 cat /sys/kernel/bypass_charge/bypass_charging
+cat /sys/class/power_supply/battery/bypass_charging
 ```
 
 Enable bypass charging:
 
 ```sh
+# preferred path
 su -c 'echo 1 > /sys/kernel/bypass_charge/bypass_charging'
+# fallback path
+su -c 'echo 1 > /sys/class/power_supply/battery/bypass_charging'
 ```
 
 Disable bypass charging:
 
 ```sh
+# preferred path
 su -c 'echo 0 > /sys/kernel/bypass_charge/bypass_charging'
+# fallback path
+su -c 'echo 0 > /sys/class/power_supply/battery/bypass_charging'
 ```
 
 Verify the result:
 
 ```sh
 cat /sys/kernel/bypass_charge/bypass_charging
+cat /sys/class/power_supply/battery/bypass_charging
 cat /sys/class/power_supply/battery/status
 cat /sys/class/power_supply/battery/capacity
 ```

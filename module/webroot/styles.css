@@ -1,3 +1,5 @@
+@import url("internal/colors.css");
+
 :root {
   color-scheme: light dark;
 
@@ -77,6 +79,43 @@
     --md-sys-color-surface-container-high: #302823;
     --md-sys-color-surface-container-highest: #3b332e;
   }
+}
+
+/* Monet: inherit KernelSU Manager's Material 3 dynamic palette when selected. */
+:root[data-color="monet"] {
+  --md-sys-color-primary: var(--primary, light-dark(#9a4500, #ffb68e));
+  --md-sys-color-on-primary: var(--onPrimary, light-dark(#ffffff, #532200));
+  --md-sys-color-primary-container: var(--primaryContainer, light-dark(#ffdcc7, #7a3400));
+  --md-sys-color-on-primary-container: var(--onPrimaryContainer, light-dark(#331200, #ffdcc7));
+  --md-sys-color-secondary: var(--secondary, light-dark(#3e553f, #b4ccb6));
+  --md-sys-color-on-secondary: var(--onSecondary, light-dark(#ffffff, #203524));
+  --md-sys-color-secondary-container: var(--secondaryContainer, light-dark(#d0e8d2, #374b3a));
+  --md-sys-color-on-secondary-container: var(--onSecondaryContainer, light-dark(#0c1f11, #d0e8d2));
+  --md-sys-color-tertiary: var(--tertiary, light-dark(#725a00, #e6c34a));
+  --md-sys-color-on-tertiary: var(--onTertiary, light-dark(#ffffff, #3b2f00));
+  --md-sys-color-tertiary-container: var(--tertiaryContainer, light-dark(#ffe08a, #554500));
+  --md-sys-color-on-tertiary-container: var(--onTertiaryContainer, light-dark(#241a00, #ffe08a));
+  --md-sys-color-error: var(--error, light-dark(#ba1a1a, #ffb4ab));
+  --md-sys-color-on-error: var(--onError, light-dark(#ffffff, #690005));
+  --md-sys-color-error-container: var(--errorContainer, light-dark(#ffdad6, #93000a));
+  --md-sys-color-on-error-container: var(--onErrorContainer, light-dark(#410002, #ffdad6));
+  --md-sys-color-surface: var(--surface, light-dark(#fff8f5, #18120e));
+  --md-sys-color-on-surface: var(--onSurface, light-dark(#221a15, #efe0d8));
+  --md-sys-color-surface-variant: var(--surfaceVariant, light-dark(#f4ded4, #51443c));
+  --md-sys-color-on-surface-variant: var(--onSurfaceVariant, light-dark(#51443c, #d6c3b8));
+  --md-sys-color-outline: var(--outline, light-dark(#84736a, #9f8d83));
+  --md-sys-color-outline-variant: var(--outlineVariant, light-dark(#d6c3b8, #51443c));
+  --md-sys-color-scrim: var(--scrim, #000000);
+  --md-sys-color-inverse-surface: var(--inverseSurface, light-dark(#382e29, #efe0d8));
+  --md-sys-color-inverse-on-surface: var(--inverseOnSurface, light-dark(#fceee7, #382e29));
+  --md-sys-color-inverse-primary: var(--inversePrimary, light-dark(#ffb68e, #9a4500));
+  --md-sys-color-surface-dim: var(--surfaceDim, light-dark(#ecd6cc, #18120e));
+  --md-sys-color-surface-bright: var(--surfaceBright, light-dark(#fff8f5, #403731));
+  --md-sys-color-surface-container-lowest: var(--surfaceContainerLowest, light-dark(#ffffff, #120d0a));
+  --md-sys-color-surface-container-low: var(--surfaceContainerLow, light-dark(#fbf2ed, #201a16));
+  --md-sys-color-surface-container: var(--surfaceContainer, light-dark(#f7ebe4, #251e1a));
+  --md-sys-color-surface-container-high: var(--surfaceContainerHigh, light-dark(#f1e5de, #302823));
+  --md-sys-color-surface-container-highest: var(--surfaceContainerHighest, light-dark(#ebe0d8, #3b332e));
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -348,6 +387,10 @@ md-gb-divider { display: block; }
 }
 @media (prefers-color-scheme: dark) {
   .swatch { background: hsl(var(--sw-h) var(--sw-s) 62%); color: #1a1200; }
+}
+.swatch.monet {
+  background: conic-gradient(from 210deg, var(--md-sys-color-primary), var(--md-sys-color-tertiary), var(--md-sys-color-secondary), var(--md-sys-color-primary));
+  color: var(--md-sys-color-on-primary);
 }
 .swatch.bg {
   background: hsl(var(--sw-h) var(--sw-s) 84%);

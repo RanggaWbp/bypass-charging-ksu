@@ -13,7 +13,7 @@ bypass charging toggle. Supports `/sys/kernel/bypass_charge/bypass_charging`
   </tr>
   <tr>
     <td align="center"><img src="screenshots/active-dark.png" alt="Active (dark)" width="280"><br><sub>Active — dark</sub></td>
-    <td align="center"><img src="screenshots/settings-light.png" alt="Settings" width="280"><br><sub>Settings — language, color, background</sub></td>
+    <td align="center"><img src="screenshots/settings-light.png" alt="Settings" width="280"><br><sub>Settings — language, color (incl. Monet), background</sub></td>
   </tr>
 </table>
 
@@ -135,7 +135,10 @@ fi
 - Settings dialog (gear icon) lets you change:
   - **Language** — default is **Follow system** (`navigator.language`);
     any bundled locale can be picked manually.
-  - **Color** — six seed palettes (orange, blue, green, purple, pink, teal).
+  - **Color** — six seed palettes (orange, blue, green, purple, pink, teal)
+    plus **Monet**, which inherits the KernelSU Manager's Material 3 dynamic
+    palette through `/internal/colors.css` and falls back to the default
+    orange palette when the manager does not provide it.
   - **Background** — six surface tints (default, neutral, blue, green,
     purple, pink).
   Preferences are stored in `localStorage` and applied on next open.

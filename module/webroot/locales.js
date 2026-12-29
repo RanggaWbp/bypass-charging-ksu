@@ -61,6 +61,7 @@ export const MESSAGES = {
     "colorPurple": "Ungu",
     "colorPink": "Merah muda",
     "colorTeal": "Hijau toska",
+    "colorMonet": "Monet",
     "background": "Latar",
     "bgDefault": "Bawaan",
     "bgNeutral": "Netral"
@@ -126,6 +127,7 @@ export const MESSAGES = {
     "colorPurple": "Purple",
     "colorPink": "Pink",
     "colorTeal": "Teal",
+    "colorMonet": "Monet",
     "background": "Background",
     "bgDefault": "Default",
     "bgNeutral": "Neutral"
@@ -191,6 +193,7 @@ export const MESSAGES = {
     "colorPurple": "بنفسجي",
     "colorPink": "وردي",
     "colorTeal": "أزرق مخضر",
+    "colorMonet": "Monet",
     "background": "الخلفية",
     "bgDefault": "افتراضي",
     "bgNeutral": "محايد"
@@ -256,6 +259,7 @@ export const MESSAGES = {
     "colorPurple": "Bənövşəyi",
     "colorPink": "Çəhrayı",
     "colorTeal": "Firuzəyi",
+    "colorMonet": "Monet",
     "background": "Fon",
     "bgDefault": "İlkin",
     "bgNeutral": "Neytral"
@@ -321,6 +325,7 @@ export const MESSAGES = {
     "colorPurple": "Фіялетавы",
     "colorPink": "Ружовы",
     "colorTeal": "Бірузовы",
+    "colorMonet": "Monet",
     "background": "Фон",
     "bgDefault": "Стандартны",
     "bgNeutral": "Нейтральны"
@@ -386,6 +391,7 @@ export const MESSAGES = {
     "colorPurple": "বেগুনি",
     "colorPink": "গোলাপি",
     "colorTeal": "টিল",
+    "colorMonet": "Monet",
     "background": "পটভূমি",
     "bgDefault": "ডিফল্ট",
     "bgNeutral": "নিরপেক্ষ"
@@ -451,6 +457,7 @@ export const MESSAGES = {
     "colorPurple": "Ljubičasta",
     "colorPink": "Ružičasta",
     "colorTeal": "Tirkizna",
+    "colorMonet": "Monet",
     "background": "Pozadina",
     "bgDefault": "Zadano",
     "bgNeutral": "Neutralno"
@@ -516,6 +523,7 @@ export const MESSAGES = {
     "colorPurple": "Lilla",
     "colorPink": "Lyserød",
     "colorTeal": "Turkis",
+    "colorMonet": "Monet",
     "background": "Baggrund",
     "bgDefault": "Standard",
     "bgNeutral": "Neutral"
@@ -581,6 +589,7 @@ export const MESSAGES = {
     "colorPurple": "Violett",
     "colorPink": "Rosa",
     "colorTeal": "Türkis",
+    "colorMonet": "Monet",
     "background": "Hintergrund",
     "bgDefault": "Standard",
     "bgNeutral": "Neutral"
@@ -646,6 +655,7 @@ export const MESSAGES = {
     "colorPurple": "Morado",
     "colorPink": "Rosa",
     "colorTeal": "Verde azulado",
+    "colorMonet": "Monet",
     "background": "Fondo",
     "bgDefault": "Predeterminado",
     "bgNeutral": "Neutro"
@@ -711,6 +721,7 @@ export const MESSAGES = {
     "colorPurple": "Lilla",
     "colorPink": "Roosa",
     "colorTeal": "Sinine-roheline",
+    "colorMonet": "Monet",
     "background": "Taust",
     "bgDefault": "Vaikimisi",
     "bgNeutral": "Neutraalne"
@@ -776,6 +787,7 @@ export const MESSAGES = {
     "colorPurple": "بنفش",
     "colorPink": "صورتی",
     "colorTeal": "سبزآبی",
+    "colorMonet": "Monet",
     "background": "پس‌زمینه",
     "bgDefault": "پیش‌فرض",
     "bgNeutral": "خنثی"
@@ -841,6 +853,7 @@ export const MESSAGES = {
     "colorPurple": "Lila",
     "colorPink": "Rosas",
     "colorTeal": "Teal",
+    "colorMonet": "Monet",
     "background": "Background",
     "bgDefault": "Default",
     "bgNeutral": "Neutral"
@@ -906,6 +919,7 @@ export const MESSAGES = {
     "colorPurple": "Violet",
     "colorPink": "Rose",
     "colorTeal": "Sarcelle",
+    "colorMonet": "Monet",
     "background": "Arrière-plan",
     "bgDefault": "Par défaut",
     "bgNeutral": "Neutre"
@@ -971,6 +985,7 @@ export const MESSAGES = {
     "colorPurple": "Morado",
     "colorPink": "Rosa",
     "colorTeal": "Verde azulado",
+    "colorMonet": "Monet",
     "background": "Fondo",
     "bgDefault": "Predeterminado",
     "bgNeutral": "Neutro"
@@ -1036,6 +1051,7 @@ export const MESSAGES = {
     "colorPurple": "סגול",
     "colorPink": "ורוד",
     "colorTeal": "טורקיז",
+    "colorMonet": "Monet",
     "background": "רקע",
     "bgDefault": "ברירת מחדל",
     "bgNeutral": "ניטרלי"
@@ -1101,6 +1117,7 @@ export const MESSAGES = {
     "colorPurple": "बैंगनी",
     "colorPink": "गुलाबी",
     "colorTeal": "टील",
+    "colorMonet": "Monet",
     "background": "पृष्ठभूमि",
     "bgDefault": "डिफ़ॉल्ट",
     "bgNeutral": "तटस्थ"
@@ -1166,6 +1183,7 @@ export const MESSAGES = {
     "colorPurple": "Ljubičasta",
     "colorPink": "Ružičasta",
     "colorTeal": "Tirkizna",
+    "colorMonet": "Monet",
     "background": "Pozadina",
     "bgDefault": "Zadano",
     "bgNeutral": "Neutralno"
@@ -1231,6 +1249,7 @@ export const MESSAGES = {
     "colorPurple": "Lila",
     "colorPink": "Rózsaszín",
     "colorTeal": "Zöldeskék",
+    "colorMonet": "Monet",
     "background": "Háttér",
     "bgDefault": "Alapértelmezett",
     "bgNeutral": "Semleges"
@@ -1296,6 +1315,7 @@ export const MESSAGES = {
     "colorPurple": "Viola",
     "colorPink": "Rosa",
     "colorTeal": "Verde acqua",
+    "colorMonet": "Monet",
     "background": "Sfondo",
     "bgDefault": "Predefinito",
     "bgNeutral": "Neutro"
@@ -1361,6 +1381,7 @@ export const MESSAGES = {
     "colorPurple": "パープル",
     "colorPink": "ピンク",
     "colorTeal": "ティール",
+    "colorMonet": "Monet",
     "background": "背景",
     "bgDefault": "デフォルト",
     "bgNeutral": "ニュートラル"
@@ -1426,6 +1447,7 @@ export const MESSAGES = {
     "colorPurple": "ನೇರಳೆ",
     "colorPink": "ಗುಲಾಬಿ",
     "colorTeal": "ಟೀಲ್",
+    "colorMonet": "Monet",
     "background": "ಹಿನ್ನೆಲೆ",
     "bgDefault": "ಡಿಫಾಲ್ಟ್",
     "bgNeutral": "ತಟಸ್ಥ"
@@ -1491,6 +1513,7 @@ export const MESSAGES = {
     "colorPurple": "보라색",
     "colorPink": "분홍색",
     "colorTeal": "청록색",
+    "colorMonet": "Monet",
     "background": "배경",
     "bgDefault": "기본",
     "bgNeutral": "중립"
@@ -1556,6 +1579,7 @@ export const MESSAGES = {
     "colorPurple": "Violetinė",
     "colorPink": "Rožinė",
     "colorTeal": "Žaliai melsva",
+    "colorMonet": "Monet",
     "background": "Fonas",
     "bgDefault": "Numatytoji",
     "bgNeutral": "Neutrali"
@@ -1621,6 +1645,7 @@ export const MESSAGES = {
     "colorPurple": "Violets",
     "colorPink": "Rozā",
     "colorTeal": "Zaļi zilgans",
+    "colorMonet": "Monet",
     "background": "Fons",
     "bgDefault": "Noklusējums",
     "bgNeutral": "Neitrāls"
@@ -1686,6 +1711,7 @@ export const MESSAGES = {
     "colorPurple": "जांभळा",
     "colorPink": "गुलाबी",
     "colorTeal": "टील",
+    "colorMonet": "Monet",
     "background": "पार्श्वभूमी",
     "bgDefault": "डीफॉल्ट",
     "bgNeutral": "तटस्थ"
@@ -1751,6 +1777,7 @@ export const MESSAGES = {
     "colorPurple": "Ungu",
     "colorPink": "Merah jambu",
     "colorTeal": "Teal",
+    "colorMonet": "Monet",
     "background": "Latar belakang",
     "bgDefault": "Lalai",
     "bgNeutral": "Neutral"
@@ -1816,6 +1843,7 @@ export const MESSAGES = {
     "colorPurple": "Paars",
     "colorPink": "Roze",
     "colorTeal": "Turkoois",
+    "colorMonet": "Monet",
     "background": "Achtergrond",
     "bgDefault": "Standaard",
     "bgNeutral": "Neutraal"
@@ -1881,6 +1909,7 @@ export const MESSAGES = {
     "colorPurple": "Fioletowy",
     "colorPink": "Różowy",
     "colorTeal": "Turkusowy",
+    "colorMonet": "Monet",
     "background": "Tło",
     "bgDefault": "Domyślny",
     "bgNeutral": "Neutralny"
@@ -1946,6 +1975,7 @@ export const MESSAGES = {
     "colorPurple": "Roxo",
     "colorPink": "Rosa",
     "colorTeal": "Verde-azulado",
+    "colorMonet": "Monet",
     "background": "Fundo",
     "bgDefault": "Predefinido",
     "bgNeutral": "Neutro"
@@ -2011,6 +2041,7 @@ export const MESSAGES = {
     "colorPurple": "Roxo",
     "colorPink": "Rosa",
     "colorTeal": "Verde-azulado",
+    "colorMonet": "Monet",
     "background": "Fundo",
     "bgDefault": "Padrão",
     "bgNeutral": "Neutro"
@@ -2076,6 +2107,7 @@ export const MESSAGES = {
     "colorPurple": "Violet",
     "colorPink": "Roz",
     "colorTeal": "Turcoaz",
+    "colorMonet": "Monet",
     "background": "Fundal",
     "bgDefault": "Implicit",
     "bgNeutral": "Neutru"
@@ -2141,6 +2173,7 @@ export const MESSAGES = {
     "colorPurple": "Фиолетовый",
     "colorPink": "Розовый",
     "colorTeal": "Бирюзовый",
+    "colorMonet": "Monet",
     "background": "Фон",
     "bgDefault": "По умолчанию",
     "bgNeutral": "Нейтральный"
@@ -2206,6 +2239,7 @@ export const MESSAGES = {
     "colorPurple": "Vijolična",
     "colorPink": "Roza",
     "colorTeal": "Turkizna",
+    "colorMonet": "Monet",
     "background": "Ozadje",
     "bgDefault": "Privzeto",
     "bgNeutral": "Nevtralno"
@@ -2271,6 +2305,7 @@ export const MESSAGES = {
     "colorPurple": "Љубичаста",
     "colorPink": "Ружичаста",
     "colorTeal": "Тириз",
+    "colorMonet": "Monet",
     "background": "Позадина",
     "bgDefault": "Подразумевано",
     "bgNeutral": "Неутрално"
@@ -2336,6 +2371,7 @@ export const MESSAGES = {
     "colorPurple": "ఊదా",
     "colorPink": "గులాబీ",
     "colorTeal": "టీల్",
+    "colorMonet": "Monet",
     "background": "నేపథ్యం",
     "bgDefault": "డిఫాల్ట్",
     "bgNeutral": "తటస్థం"
@@ -2401,6 +2437,7 @@ export const MESSAGES = {
     "colorPurple": "ม่วง",
     "colorPink": "ชมพู",
     "colorTeal": "เขียวน้ำทะเล",
+    "colorMonet": "Monet",
     "background": "พื้นหลัง",
     "bgDefault": "ค่าเริ่มต้น",
     "bgNeutral": "เป็นกลาง"
@@ -2466,6 +2503,7 @@ export const MESSAGES = {
     "colorPurple": "Gyrmyzy",
     "colorPink": "Gülgüne",
     "colorTeal": "Firuza",
+    "colorMonet": "Monet",
     "background": "Fon",
     "bgDefault": "Başdaky",
     "bgNeutral": "Nýtral"
@@ -2531,6 +2569,7 @@ export const MESSAGES = {
     "colorPurple": "Mor",
     "colorPink": "Pembe",
     "colorTeal": "Turkuaz",
+    "colorMonet": "Monet",
     "background": "Arka plan",
     "bgDefault": "Varsayılan",
     "bgNeutral": "Nötr"
@@ -2596,6 +2635,7 @@ export const MESSAGES = {
     "colorPurple": "Фіолетовий",
     "colorPink": "Рожевий",
     "colorTeal": "Бірюзовий",
+    "colorMonet": "Monet",
     "background": "Фон",
     "bgDefault": "Типово",
     "bgNeutral": "Нейтральний"
@@ -2661,6 +2701,7 @@ export const MESSAGES = {
     "colorPurple": "Tím",
     "colorPink": "Hồng",
     "colorTeal": "Xanh ngọc",
+    "colorMonet": "Monet",
     "background": "Nền",
     "bgDefault": "Mặc định",
     "bgNeutral": "Trung tính"
@@ -2726,6 +2767,7 @@ export const MESSAGES = {
     "colorPurple": "紫色",
     "colorPink": "粉色",
     "colorTeal": "青色",
+    "colorMonet": "Monet",
     "background": "背景",
     "bgDefault": "默认",
     "bgNeutral": "中性"
@@ -2791,6 +2833,7 @@ export const MESSAGES = {
     "colorPurple": "紫色",
     "colorPink": "粉紅色",
     "colorTeal": "青色",
+    "colorMonet": "Monet",
     "background": "背景",
     "bgDefault": "預設",
     "bgNeutral": "中性"
@@ -2856,6 +2899,7 @@ export const MESSAGES = {
     "colorPurple": "紫色",
     "colorPink": "粉紅色",
     "colorTeal": "青色",
+    "colorMonet": "Monet",
     "background": "背景",
     "bgDefault": "預設",
     "bgNeutral": "中性"

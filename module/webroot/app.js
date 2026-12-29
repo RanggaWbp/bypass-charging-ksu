@@ -22,6 +22,7 @@ const PALETTES = {
   purple: { h: 280, s: 65, label: 'colorPurple' },
   pink: { h: 330, s: 70, label: 'colorPink' },
   teal: { h: 178, s: 60, label: 'colorTeal' },
+  monet: { label: 'colorMonet' },
 };
 
 const BACKGROUNDS = {
@@ -99,6 +100,12 @@ function applyPalette(name) {
     '--md-sys-color-tertiary-container', '--md-sys-color-on-tertiary-container',
     '--md-sys-color-inverse-primary',
   ];
+  if (name === 'monet') {
+    vars.forEach((v) => root.style.removeProperty(v));
+    root.dataset.color = 'monet';
+    return;
+  }
+  delete root.dataset.color;
   const palette = PALETTES[name];
   if (!palette || name === 'orange') {
     vars.forEach((v) => root.style.removeProperty(v));
@@ -223,8 +230,12 @@ function buildColorSwatches() {
     btn.setAttribute('aria-checked', name === colorPref ? 'true' : 'false');
     btn.setAttribute('aria-label', t(palette.label));
     btn.title = t(palette.label);
-    btn.style.setProperty('--sw-h', palette.h);
-    btn.style.setProperty('--sw-s', `${palette.s}%`);
+    if (name === 'monet') {
+      btn.classList.add('monet');
+    } else {
+      btn.style.setProperty('--sw-h', palette.h);
+      btn.style.setProperty('--sw-s', `${palette.s}%`);
+    }
     btn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>';
     btn.addEventListener('click', () => {
       colorPref = name;

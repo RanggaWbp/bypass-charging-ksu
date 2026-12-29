@@ -6,9 +6,9 @@ bypass charging toggle. Supports `/sys/kernel/bypass_charge/bypass_charging`
 
 ## Preview
 
-![Active state](screenshots/active-light.png)
-
-![Idle state](screenshots/idle-light.png)
+| Active (light) | Idle (light) | Active (dark) | Settings |
+| --- | --- | --- | --- |
+| ![Active state](screenshots/active-light.png) | ![Idle state](screenshots/idle-light.png) | ![Active dark](screenshots/active-dark.png) | ![Settings](screenshots/settings-light.png) |
 
 ## Requirements
 
@@ -106,15 +106,24 @@ fi
 
 - Mobile-first Material 3 Expressive layout using bundled
   `@material/web` 2.5.0 `labs/gb` components (`md-gb-card`, `md-gb-switch`,
-  `md-gb-button`).
+  `md-gb-button`, `md-gb-icon-button`, `md-gb-divider`), plus `md-dialog`
+  and `md-outlined-select` for the settings dialog.
+- Settings dialog (gear icon) lets you change:
+  - **Language** — default is **Follow system** (`navigator.language`);
+    any bundled locale can be picked manually.
+  - **Color** — six seed palettes (orange, blue, green, purple, pink, teal).
+  - **Background** — six surface tints (default, neutral, blue, green,
+    purple, pink).
+  Preferences are stored in `localStorage` and applied on next open.
 - No external network requests: Material bundle, styles, icons are local.
-- Automatically follows the system language (`navigator.language`), including
-  RTL layout for Arabic, Persian, and Hebrew. Bundled locales: `ar`, `az`,
+- Automatically follows the system language by default, including RTL
+  layout for Arabic, Persian, and Hebrew. Bundled locales: `ar`, `az`,
   `be`, `bn`, `bs`, `da`, `de`, `en`, `es`, `et`, `fa`, `fil`, `fr`, `gl`,
   `he`, `hi`, `hr`, `hu`, `id`, `it`, `ja`, `kn`, `ko`, `lt`, `lv`, `mr`,
   `ms`, `nl`, `pl`, `pt`, `pt-BR`, `ro`, `ru`, `sl`, `sr`, `te`, `th`, `tk`,
   `tr`, `uk`, `vi`, `zh-CN`, `zh-HK`, `zh-TW`. Other locales fall back to
   English.
+- Follows the system light/dark theme.
 - Locale catalog: `module/webroot/locales.js` (`id`/`en` hand-written, other
   locales machine-translated).
 - Shows capacity/status from the battery power supply and live node state.

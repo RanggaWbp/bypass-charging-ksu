@@ -24,6 +24,12 @@
     <symbol id="i-refresh" viewBox="0 -960 960 960">
       <path d="M480-160q-134 0-227-93t-93-227q0-134 93-227t227-93q69 0 132 28.5T720-690v-70q0-17 11.5-28.5T760-800q17 0 28.5 11.5T800-760v200q0 17-11.5 28.5T760-520H560q-17 0-28.5-11.5T520-560q0-17 11.5-28.5T560-600h128q-32-56-87.5-88T480-720q-100 0-170 70t-70 170q0 100 70 170t170 70q68 0 124.5-34.5T692-367q8-14 22.5-19.5t29.5-.5q16 5 23 21t-1 30q-41 80-117 128t-169 48Z"/>
     </symbol>
+    <symbol id="i-settings" viewBox="0 -960 960 960">
+      <path d="m370-80-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-1 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Zm110-280q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Z"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 -960 960 960">
+      <path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/>
+    </symbol>
   </svg>
 
   <div class="page">
@@ -34,6 +40,9 @@
         </span>
         <span>KernelSU module</span>
       </div>
+      <md-gb-icon-button id="settingsBtn" color="standard" size="sm" data-i18n-aria-label="settings">
+        <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>
+      </md-gb-icon-button>
     </header>
 
     <main>
@@ -91,6 +100,26 @@
       </section>
     </main>
   </div>
+
+  <md-dialog id="settingsDialog">
+    <div slot="headline" data-i18n="settings">Pengaturan</div>
+    <div slot="content" class="settings-content">
+      <section class="setting-section">
+        <h3 data-i18n="language">Bahasa</h3>
+        <md-outlined-select id="languageSelect" data-i18n-label="language"></md-outlined-select>
+      </section>
+      <md-gb-divider></md-gb-divider>
+      <section class="setting-section">
+        <h3 data-i18n="color">Warna</h3>
+        <div class="swatches" id="colorSwatches" role="radiogroup" data-i18n-aria-label="color"></div>
+      </section>
+    </div>
+    <div slot="actions">
+      <md-gb-button id="settingsDone" color="filled" size="sm">
+        <span data-i18n="done">Selesai</span>
+      </md-gb-button>
+    </div>
+  </md-dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>

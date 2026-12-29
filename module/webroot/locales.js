@@ -49,7 +49,18 @@ export const MESSAGES = {
     "errSaveState": "Gagal menyimpan state boot.",
     "batteryCharging": "Mengisi",
     "batteryNotCharging": "Tidak mengisi",
-    "batteryFull": "Penuh"
+    "batteryFull": "Penuh",
+    "settings": "Pengaturan",
+    "language": "Bahasa",
+    "languageSystem": "Ikuti sistem",
+    "color": "Warna",
+    "done": "Selesai",
+    "colorOrange": "Oranye",
+    "colorBlue": "Biru",
+    "colorGreen": "Hijau",
+    "colorPurple": "Ungu",
+    "colorPink": "Merah muda",
+    "colorTeal": "Hijau toska"
   },
   "en": {
     "heroCopy": "USB power stays on. Battery charging is held at the kernel level.",
@@ -100,7 +111,18 @@ export const MESSAGES = {
     "errSaveState": "Failed to save boot state.",
     "batteryCharging": "Charging",
     "batteryNotCharging": "Not charging",
-    "batteryFull": "Full"
+    "batteryFull": "Full",
+    "settings": "Settings",
+    "language": "Language",
+    "languageSystem": "Follow system",
+    "color": "Color",
+    "done": "Done",
+    "colorOrange": "Orange",
+    "colorBlue": "Blue",
+    "colorGreen": "Green",
+    "colorPurple": "Purple",
+    "colorPink": "Pink",
+    "colorTeal": "Teal"
   },
   "ar": {
     "heroCopy": "تظل طاقة USB قيد التشغيل. يتم شحن البطارية على مستوى النواة.",
@@ -151,7 +173,18 @@ export const MESSAGES = {
     "errSaveState": "فشل في حفظ حالة التمهيد.",
     "batteryCharging": "الشحن",
     "batteryNotCharging": "لا يتم الشحن",
-    "batteryFull": "ممتلىء"
+    "batteryFull": "ممتلىء",
+    "settings": "الإعدادات",
+    "language": "اللغة",
+    "languageSystem": "اتباع النظام",
+    "color": "اللون",
+    "done": "تم",
+    "colorOrange": "برتقالي",
+    "colorBlue": "أزرق",
+    "colorGreen": "أخضر",
+    "colorPurple": "بنفسجي",
+    "colorPink": "وردي",
+    "colorTeal": "أزرق مخضر"
   },
   "az": {
     "heroCopy": "USB gücü açıq qalır. Batareyanın doldurulması nüvə səviyyəsində aparılır.",
@@ -202,7 +235,18 @@ export const MESSAGES = {
     "errSaveState": "Yükləmə vəziyyətini saxlamaq alınmadı.",
     "batteryCharging": "Doldurulur",
     "batteryNotCharging": "Doldurulmur",
-    "batteryFull": "Tam"
+    "batteryFull": "Tam",
+    "settings": "Ayarlar",
+    "language": "Dil",
+    "languageSystem": "Sistemi izlə",
+    "color": "Rəng",
+    "done": "Hazır",
+    "colorOrange": "Narıncı",
+    "colorBlue": "Mavi",
+    "colorGreen": "Yaşıl",
+    "colorPurple": "Bənövşəyi",
+    "colorPink": "Çəhrayı",
+    "colorTeal": "Firuzəyi"
   },
   "be": {
     "heroCopy": "USB power stays on. Зарадка батарэі праводзіцца на ўзроўні ядра.",
@@ -253,7 +297,18 @@ export const MESSAGES = {
     "errSaveState": "Не ўдалося захаваць стан загрузкі.",
     "batteryCharging": "Зарадка",
     "batteryNotCharging": "Не зараджаецца",
-    "batteryFull": "Поўны"
+    "batteryFull": "Поўны",
+    "settings": "Налады",
+    "language": "Мова",
+    "languageSystem": "Як у сістэме",
+    "color": "Колер",
+    "done": "Гатова",
+    "colorOrange": "Аранжавы",
+    "colorBlue": "Сіні",
+    "colorGreen": "Зялёны",
+    "colorPurple": "Фіялетавы",
+    "colorPink": "Ружовы",
+    "colorTeal": "Бірузовы"
   },
   "bn": {
     "heroCopy": "ইউএসবি পাওয়ার চালু থাকে। ব্যাটারি চার্জিং কার্নেল স্তরে অনুষ্ঠিত হয়।",
@@ -304,7 +359,18 @@ export const MESSAGES = {
     "errSaveState": "বুট অবস্থা সংরক্ষণ করতে ব্যর্থ হয়েছে.",
     "batteryCharging": "চার্জিং",
     "batteryNotCharging": "চার্জ হচ্ছে না",
-    "batteryFull": "পূর্ণ"
+    "batteryFull": "পূর্ণ",
+    "settings": "সেটিংস",
+    "language": "ভাষা",
+    "languageSystem": "সিস্টেম অনুসরণ",
+    "color": "রঙ",
+    "done": "সম্পন্ন",
+    "colorOrange": "কমলা",
+    "colorBlue": "নীল",
+    "colorGreen": "সবুজ",
+    "colorPurple": "বেগুনি",
+    "colorPink": "গোলাপি",
+    "colorTeal": "টিল"
   },
   "bs": {
     "heroCopy": "USB napajanje ostaje uključeno. Punjenje baterije se održava na nivou kernela.",
@@ -355,7 +421,18 @@ export const MESSAGES = {
     "errSaveState": "Pohranjivanje stanja pokretanja nije uspjelo.",
     "batteryCharging": "Punjenje",
     "batteryNotCharging": "Ne puni se",
-    "batteryFull": "Pun"
+    "batteryFull": "Pun",
+    "settings": "Postavke",
+    "language": "Jezik",
+    "languageSystem": "Prati sistem",
+    "color": "Boja",
+    "done": "Gotovo",
+    "colorOrange": "Narandžasta",
+    "colorBlue": "Plava",
+    "colorGreen": "Zelena",
+    "colorPurple": "Ljubičasta",
+    "colorPink": "Ružičasta",
+    "colorTeal": "Tirkizna"
   },
   "da": {
     "heroCopy": "USB-strømmen forbliver tændt. Batteriopladning holdes på kerneniveau.",
@@ -406,7 +483,18 @@ export const MESSAGES = {
     "errSaveState": "Opstartstilstand kunne ikke gemmes.",
     "batteryCharging": "Opladning",
     "batteryNotCharging": "Oplader ikke",
-    "batteryFull": "Fuld"
+    "batteryFull": "Fuld",
+    "settings": "Indstillinger",
+    "language": "Sprog",
+    "languageSystem": "Følg systemet",
+    "color": "Farve",
+    "done": "Færdig",
+    "colorOrange": "Orange",
+    "colorBlue": "Blå",
+    "colorGreen": "Grøn",
+    "colorPurple": "Lilla",
+    "colorPink": "Lyserød",
+    "colorTeal": "Turkis"
   },
   "de": {
     "heroCopy": "Die USB-Stromversorgung bleibt eingeschaltet. Die Batterieladung erfolgt auf Kernel-Ebene.",
@@ -457,7 +545,18 @@ export const MESSAGES = {
     "errSaveState": "Der Startstatus konnte nicht gespeichert werden.",
     "batteryCharging": "Aufladen",
     "batteryNotCharging": "Lädt nicht",
-    "batteryFull": "Voll"
+    "batteryFull": "Voll",
+    "settings": "Einstellungen",
+    "language": "Sprache",
+    "languageSystem": "Systemeinstellung folgen",
+    "color": "Farbe",
+    "done": "Fertig",
+    "colorOrange": "Orange",
+    "colorBlue": "Blau",
+    "colorGreen": "Grün",
+    "colorPurple": "Violett",
+    "colorPink": "Rosa",
+    "colorTeal": "Türkis"
   },
   "es": {
     "heroCopy": "La alimentación USB permanece encendida. La carga de la batería se realiza a nivel del kernel.",
@@ -508,7 +607,18 @@ export const MESSAGES = {
     "errSaveState": "No se pudo guardar el estado de inicio.",
     "batteryCharging": "Cargando",
     "batteryNotCharging": "No cargando",
-    "batteryFull": "Lleno"
+    "batteryFull": "Lleno",
+    "settings": "Ajustes",
+    "language": "Idioma",
+    "languageSystem": "Seguir el sistema",
+    "color": "Color",
+    "done": "Listo",
+    "colorOrange": "Naranja",
+    "colorBlue": "Azul",
+    "colorGreen": "Verde",
+    "colorPurple": "Morado",
+    "colorPink": "Rosa",
+    "colorTeal": "Verde azulado"
   },
   "et": {
     "heroCopy": "USB-toide jääb sisse. Aku laadimine toimub kerneli tasemel.",
@@ -559,7 +669,18 @@ export const MESSAGES = {
     "errSaveState": "Alglaadimisoleku salvestamine ebaõnnestus.",
     "batteryCharging": "Laadimine",
     "batteryNotCharging": "Ei lae",
-    "batteryFull": "Täis"
+    "batteryFull": "Täis",
+    "settings": "Seaded",
+    "language": "Keel",
+    "languageSystem": "Järgi süsteemi",
+    "color": "Värv",
+    "done": "Valmis",
+    "colorOrange": "Oranž",
+    "colorBlue": "Sinine",
+    "colorGreen": "Roheline",
+    "colorPurple": "Lilla",
+    "colorPink": "Roosa",
+    "colorTeal": "Sinine-roheline"
   },
   "fa": {
     "heroCopy": "برق USB روشن می ماند. شارژ باتری در سطح هسته انجام می شود.",
@@ -610,7 +731,18 @@ export const MESSAGES = {
     "errSaveState": "وضعیت بوت ذخیره نشد.",
     "batteryCharging": "شارژ کردن",
     "batteryNotCharging": "شارژ نشدن",
-    "batteryFull": "کامل"
+    "batteryFull": "کامل",
+    "settings": "تنظیمات",
+    "language": "زبان",
+    "languageSystem": "پیروی از سیستم",
+    "color": "رنگ",
+    "done": "انجام شد",
+    "colorOrange": "نارنجی",
+    "colorBlue": "آبی",
+    "colorGreen": "سبز",
+    "colorPurple": "بنفش",
+    "colorPink": "صورتی",
+    "colorTeal": "سبزآبی"
   },
   "fil": {
     "heroCopy": "Nananatiling naka-on ang USB power. Ang pag-charge ng baterya ay gaganapin sa antas ng kernel.",
@@ -661,7 +793,18 @@ export const MESSAGES = {
     "errSaveState": "Nabigong i-save ang boot state.",
     "batteryCharging": "Nagcha-charge",
     "batteryNotCharging": "Hindi nagcha-charge",
-    "batteryFull": "Puno"
+    "batteryFull": "Puno",
+    "settings": "Mga Setting",
+    "language": "Wika",
+    "languageSystem": "Sundin ang system",
+    "color": "Kulay",
+    "done": "Tapos",
+    "colorOrange": "Kahel",
+    "colorBlue": "Asul",
+    "colorGreen": "Berde",
+    "colorPurple": "Lila",
+    "colorPink": "Rosas",
+    "colorTeal": "Teal"
   },
   "fr": {
     "heroCopy": "L'alimentation USB reste allumée. Le chargement de la batterie est effectué au niveau du noyau.",
@@ -712,7 +855,18 @@ export const MESSAGES = {
     "errSaveState": "Échec de l'enregistrement de l'état de démarrage.",
     "batteryCharging": "Chargement",
     "batteryNotCharging": "Ne charge pas",
-    "batteryFull": "Complet"
+    "batteryFull": "Complet",
+    "settings": "Paramètres",
+    "language": "Langue",
+    "languageSystem": "Suivre le système",
+    "color": "Couleur",
+    "done": "Terminé",
+    "colorOrange": "Orange",
+    "colorBlue": "Bleu",
+    "colorGreen": "Vert",
+    "colorPurple": "Violet",
+    "colorPink": "Rose",
+    "colorTeal": "Sarcelle"
   },
   "gl": {
     "heroCopy": "A alimentación USB permanece acesa. A carga da batería mantense a nivel do núcleo.",
@@ -763,7 +917,18 @@ export const MESSAGES = {
     "errSaveState": "Produciuse un erro ao gardar o estado de inicio.",
     "batteryCharging": "Cargando",
     "batteryNotCharging": "Non cargando",
-    "batteryFull": "Cheo"
+    "batteryFull": "Cheo",
+    "settings": "Axustes",
+    "language": "Idioma",
+    "languageSystem": "Seguir o sistema",
+    "color": "Cor",
+    "done": "Listo",
+    "colorOrange": "Laranxa",
+    "colorBlue": "Azul",
+    "colorGreen": "Verde",
+    "colorPurple": "Morado",
+    "colorPink": "Rosa",
+    "colorTeal": "Verde azulado"
   },
   "he": {
     "heroCopy": "מתח USB נשאר דולק. טעינת הסוללה מתקיימת ברמת הקרנל.",
@@ -814,7 +979,18 @@ export const MESSAGES = {
     "errSaveState": "שמירת מצב האתחול נכשלה.",
     "batteryCharging": "טעינה",
     "batteryNotCharging": "לא נטען",
-    "batteryFull": "מָלֵא"
+    "batteryFull": "מָלֵא",
+    "settings": "הגדרות",
+    "language": "שפה",
+    "languageSystem": "לפי המערכת",
+    "color": "צבע",
+    "done": "סיום",
+    "colorOrange": "כתום",
+    "colorBlue": "כחול",
+    "colorGreen": "ירוק",
+    "colorPurple": "סגול",
+    "colorPink": "ורוד",
+    "colorTeal": "טורקיז"
   },
   "hi": {
     "heroCopy": "USB पॉवर चालू रहता है. बैटरी चार्जिंग को कर्नेल स्तर पर रखा जाता है।",
@@ -865,7 +1041,18 @@ export const MESSAGES = {
     "errSaveState": "बूट स्थिति सहेजने में विफल.",
     "batteryCharging": "चार्जिंग",
     "batteryNotCharging": "चार्ज नहीं हो रहा",
-    "batteryFull": "भरा हुआ"
+    "batteryFull": "भरा हुआ",
+    "settings": "सेटिंग्स",
+    "language": "भाषा",
+    "languageSystem": "सिस्टम का पालन करें",
+    "color": "रंग",
+    "done": "हो गया",
+    "colorOrange": "नारंगी",
+    "colorBlue": "नीला",
+    "colorGreen": "हरा",
+    "colorPurple": "बैंगनी",
+    "colorPink": "गुलाबी",
+    "colorTeal": "टील"
   },
   "hr": {
     "heroCopy": "USB napajanje ostaje uključeno. Punjenje baterije održava se na razini kernela.",
@@ -916,7 +1103,18 @@ export const MESSAGES = {
     "errSaveState": "Nije uspjelo spremanje stanja pokretanja.",
     "batteryCharging": "Punjenje",
     "batteryNotCharging": "Ne puni se",
-    "batteryFull": "puna"
+    "batteryFull": "puna",
+    "settings": "Postavke",
+    "language": "Jezik",
+    "languageSystem": "Prati sustav",
+    "color": "Boja",
+    "done": "Gotovo",
+    "colorOrange": "Narančasta",
+    "colorBlue": "Plava",
+    "colorGreen": "Zelena",
+    "colorPurple": "Ljubičasta",
+    "colorPink": "Ružičasta",
+    "colorTeal": "Tirkizna"
   },
   "hu": {
     "heroCopy": "Az USB táp bekapcsolva marad. Az akkumulátor töltése a kernel szintjén történik.",
@@ -967,7 +1165,18 @@ export const MESSAGES = {
     "errSaveState": "Nem sikerült menteni a rendszerindítási állapotot.",
     "batteryCharging": "Töltés",
     "batteryNotCharging": "Nem töltődik",
-    "batteryFull": "Tele"
+    "batteryFull": "Tele",
+    "settings": "Beállítások",
+    "language": "Nyelv",
+    "languageSystem": "Rendszer követése",
+    "color": "Szín",
+    "done": "Kész",
+    "colorOrange": "Narancs",
+    "colorBlue": "Kék",
+    "colorGreen": "Zöld",
+    "colorPurple": "Lila",
+    "colorPink": "Rózsaszín",
+    "colorTeal": "Zöldeskék"
   },
   "it": {
     "heroCopy": "L'alimentazione USB rimane attiva. La ricarica della batteria viene effettuata a livello del kernel.",
@@ -1018,7 +1227,18 @@ export const MESSAGES = {
     "errSaveState": "Impossibile salvare lo stato di avvio.",
     "batteryCharging": "In carica",
     "batteryNotCharging": "Non in carica",
-    "batteryFull": "Pieno"
+    "batteryFull": "Pieno",
+    "settings": "Impostazioni",
+    "language": "Lingua",
+    "languageSystem": "Segui il sistema",
+    "color": "Colore",
+    "done": "Fine",
+    "colorOrange": "Arancione",
+    "colorBlue": "Blu",
+    "colorGreen": "Verde",
+    "colorPurple": "Viola",
+    "colorPink": "Rosa",
+    "colorTeal": "Verde acqua"
   },
   "ja": {
     "heroCopy": "USB電源はオンのままです。バッテリーの充電はカーネル レベルで保持されます。",
@@ -1069,7 +1289,18 @@ export const MESSAGES = {
     "errSaveState": "ブート状態の保存に失敗しました。",
     "batteryCharging": "充電中",
     "batteryNotCharging": "充電していない",
-    "batteryFull": "満杯"
+    "batteryFull": "満杯",
+    "settings": "設定",
+    "language": "言語",
+    "languageSystem": "システムに従う",
+    "color": "カラー",
+    "done": "完了",
+    "colorOrange": "オレンジ",
+    "colorBlue": "ブルー",
+    "colorGreen": "グリーン",
+    "colorPurple": "パープル",
+    "colorPink": "ピンク",
+    "colorTeal": "ティール"
   },
   "kn": {
     "heroCopy": "USB ಪವರ್ ಆನ್ ಆಗಿರುತ್ತದೆ. ಬ್ಯಾಟರಿ ಚಾರ್ಜಿಂಗ್ ಅನ್ನು ಕರ್ನಲ್ ಮಟ್ಟದಲ್ಲಿ ನಡೆಸಲಾಗುತ್ತದೆ.",
@@ -1120,7 +1351,18 @@ export const MESSAGES = {
     "errSaveState": "ಬೂಟ್ ಸ್ಥಿತಿಯನ್ನು ಉಳಿಸಲು ವಿಫಲವಾಗಿದೆ.",
     "batteryCharging": "ಚಾರ್ಜ್ ಆಗುತ್ತಿದೆ",
     "batteryNotCharging": "ಚಾರ್ಜ್ ಆಗುತ್ತಿಲ್ಲ",
-    "batteryFull": "ಪೂರ್ಣ"
+    "batteryFull": "ಪೂರ್ಣ",
+    "settings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+    "language": "ಭಾಷೆ",
+    "languageSystem": "ಸಿಸ್ಟಂ ಅನ್ನು ಅನುಸರಿಸಿ",
+    "color": "ಬಣ್ಣ",
+    "done": "ಮುಗಿದಿದೆ",
+    "colorOrange": "ಕಿತ್ತಳೆ",
+    "colorBlue": "ನೀಲಿ",
+    "colorGreen": "ಹಸಿರು",
+    "colorPurple": "ನೇರಳೆ",
+    "colorPink": "ಗುಲಾಬಿ",
+    "colorTeal": "ಟೀಲ್"
   },
   "ko": {
     "heroCopy": "USB 전원은 계속 켜져 있습니다. 배터리 충전은 커널 수준에서 유지됩니다.",
@@ -1171,7 +1413,18 @@ export const MESSAGES = {
     "errSaveState": "부팅 상태를 저장하지 못했습니다.",
     "batteryCharging": "충전 중",
     "batteryNotCharging": "충전되지 않음",
-    "batteryFull": "가득한"
+    "batteryFull": "가득한",
+    "settings": "설정",
+    "language": "언어",
+    "languageSystem": "시스템 설정 따르기",
+    "color": "색상",
+    "done": "완료",
+    "colorOrange": "주황색",
+    "colorBlue": "파란색",
+    "colorGreen": "초록색",
+    "colorPurple": "보라색",
+    "colorPink": "분홍색",
+    "colorTeal": "청록색"
   },
   "lt": {
     "heroCopy": "USB maitinimas lieka įjungtas. Akumuliatoriaus įkrovimas vyksta branduolio lygyje.",
@@ -1222,7 +1475,18 @@ export const MESSAGES = {
     "errSaveState": "Nepavyko išsaugoti įkrovos būsenos.",
     "batteryCharging": "Įkrovimas",
     "batteryNotCharging": "Nekraunama",
-    "batteryFull": "Pilnas"
+    "batteryFull": "Pilnas",
+    "settings": "Nustatymai",
+    "language": "Kalba",
+    "languageSystem": "Seksite sistemą",
+    "color": "Spalva",
+    "done": "Atlikta",
+    "colorOrange": "Oranžinė",
+    "colorBlue": "Mėlyna",
+    "colorGreen": "Žalia",
+    "colorPurple": "Violetinė",
+    "colorPink": "Rožinė",
+    "colorTeal": "Žaliai melsva"
   },
   "lv": {
     "heroCopy": "USB barošana paliek ieslēgta. Akumulatora uzlāde notiek kodola līmenī.",
@@ -1273,7 +1537,18 @@ export const MESSAGES = {
     "errSaveState": "Neizdevās saglabāt sāknēšanas stāvokli.",
     "batteryCharging": "Uzlāde",
     "batteryNotCharging": "Netiek uzlādēts",
-    "batteryFull": "Pilns"
+    "batteryFull": "Pilns",
+    "settings": "Iestatījumi",
+    "language": "Valoda",
+    "languageSystem": "Sekot sistēmai",
+    "color": "Krāsa",
+    "done": "Gatavs",
+    "colorOrange": "Oranžs",
+    "colorBlue": "Zils",
+    "colorGreen": "Zaļš",
+    "colorPurple": "Violets",
+    "colorPink": "Rozā",
+    "colorTeal": "Zaļi zilgans"
   },
   "mr": {
     "heroCopy": "USB पॉवर चालू राहते. बॅटरी चार्जिंग कर्नल स्तरावर आयोजित केले जाते.",
@@ -1324,7 +1599,18 @@ export const MESSAGES = {
     "errSaveState": "बूट स्थिती जतन करण्यात अयशस्वी.",
     "batteryCharging": "चार्ज होत आहे",
     "batteryNotCharging": "चार्ज होत नाही",
-    "batteryFull": "पूर्ण"
+    "batteryFull": "पूर्ण",
+    "settings": "सेटिंग्ज",
+    "language": "भाषा",
+    "languageSystem": "सिस्टमचे अनुसरण करा",
+    "color": "रंग",
+    "done": "झाले",
+    "colorOrange": "नारंगी",
+    "colorBlue": "निळा",
+    "colorGreen": "हिरवा",
+    "colorPurple": "जांभळा",
+    "colorPink": "गुलाबी",
+    "colorTeal": "टील"
   },
   "ms": {
     "heroCopy": "Kuasa USB kekal dihidupkan. Pengecasan bateri diadakan pada tahap kernel.",
@@ -1375,7 +1661,18 @@ export const MESSAGES = {
     "errSaveState": "Gagal menyimpan keadaan but.",
     "batteryCharging": "Mengecas",
     "batteryNotCharging": "Tidak mengecas",
-    "batteryFull": "penuh"
+    "batteryFull": "penuh",
+    "settings": "Tetapan",
+    "language": "Bahasa",
+    "languageSystem": "Ikut sistem",
+    "color": "Warna",
+    "done": "Selesai",
+    "colorOrange": "Oren",
+    "colorBlue": "Biru",
+    "colorGreen": "Hijau",
+    "colorPurple": "Ungu",
+    "colorPink": "Merah jambu",
+    "colorTeal": "Teal"
   },
   "nl": {
     "heroCopy": "USB-voeding blijft ingeschakeld. Het opladen van de batterij vindt plaats op kernelniveau.",
@@ -1426,7 +1723,18 @@ export const MESSAGES = {
     "errSaveState": "Kan de opstartstatus niet opslaan.",
     "batteryCharging": "Opladen",
     "batteryNotCharging": "Niet opladen",
-    "batteryFull": "Vol"
+    "batteryFull": "Vol",
+    "settings": "Instellingen",
+    "language": "Taal",
+    "languageSystem": "Systeem volgen",
+    "color": "Kleur",
+    "done": "Klaar",
+    "colorOrange": "Oranje",
+    "colorBlue": "Blauw",
+    "colorGreen": "Groen",
+    "colorPurple": "Paars",
+    "colorPink": "Roze",
+    "colorTeal": "Turkoois"
   },
   "pl": {
     "heroCopy": "Zasilanie USB pozostaje włączone. Ładowanie baterii odbywa się na poziomie jądra.",
@@ -1477,7 +1785,18 @@ export const MESSAGES = {
     "errSaveState": "Nie udało się zapisać stanu rozruchu.",
     "batteryCharging": "Ładowanie",
     "batteryNotCharging": "Brak ładowania",
-    "batteryFull": "Pełny"
+    "batteryFull": "Pełny",
+    "settings": "Ustawienia",
+    "language": "Język",
+    "languageSystem": "Zgodnie z systemem",
+    "color": "Kolor",
+    "done": "Gotowe",
+    "colorOrange": "Pomarańczowy",
+    "colorBlue": "Niebieski",
+    "colorGreen": "Zielony",
+    "colorPurple": "Fioletowy",
+    "colorPink": "Różowy",
+    "colorTeal": "Turkusowy"
   },
   "pt": {
     "heroCopy": "A alimentação USB permanece ligada. O carregamento da bateria é realizado no nível do kernel.",
@@ -1528,7 +1847,18 @@ export const MESSAGES = {
     "errSaveState": "Falha ao salvar o estado de inicialização.",
     "batteryCharging": "Carregando",
     "batteryNotCharging": "Não está carregando",
-    "batteryFull": "Completo"
+    "batteryFull": "Completo",
+    "settings": "Definições",
+    "language": "Idioma",
+    "languageSystem": "Seguir o sistema",
+    "color": "Cor",
+    "done": "Concluir",
+    "colorOrange": "Laranja",
+    "colorBlue": "Azul",
+    "colorGreen": "Verde",
+    "colorPurple": "Roxo",
+    "colorPink": "Rosa",
+    "colorTeal": "Verde-azulado"
   },
   "pt-BR": {
     "heroCopy": "A alimentação USB permanece ligada. O carregamento da bateria é realizado no nível do kernel.",
@@ -1579,7 +1909,18 @@ export const MESSAGES = {
     "errSaveState": "Falha ao salvar o estado de inicialização.",
     "batteryCharging": "Carregando",
     "batteryNotCharging": "Não está carregando",
-    "batteryFull": "Completo"
+    "batteryFull": "Completo",
+    "settings": "Configurações",
+    "language": "Idioma",
+    "languageSystem": "Seguir o sistema",
+    "color": "Cor",
+    "done": "Concluído",
+    "colorOrange": "Laranja",
+    "colorBlue": "Azul",
+    "colorGreen": "Verde",
+    "colorPurple": "Roxo",
+    "colorPink": "Rosa",
+    "colorTeal": "Verde-azulado"
   },
   "ro": {
     "heroCopy": "Alimentarea USB rămâne pornită. Încărcarea bateriei este menținută la nivelul nucleului.",
@@ -1630,7 +1971,18 @@ export const MESSAGES = {
     "errSaveState": "Nu s-a salvat starea de pornire.",
     "batteryCharging": "Încărcare",
     "batteryNotCharging": "Nu se încarcă",
-    "batteryFull": "Deplin"
+    "batteryFull": "Deplin",
+    "settings": "Setări",
+    "language": "Limbă",
+    "languageSystem": "Urmează sistemul",
+    "color": "Culoare",
+    "done": "Gata",
+    "colorOrange": "Portocaliu",
+    "colorBlue": "Albastru",
+    "colorGreen": "Verde",
+    "colorPurple": "Violet",
+    "colorPink": "Roz",
+    "colorTeal": "Turcoaz"
   },
   "ru": {
     "heroCopy": "Питание USB остается включенным. Зарядка аккумулятора проводится на уровне ядра.",
@@ -1681,7 +2033,18 @@ export const MESSAGES = {
     "errSaveState": "Не удалось сохранить состояние загрузки.",
     "batteryCharging": "Зарядка",
     "batteryNotCharging": "Не заряжается",
-    "batteryFull": "Полный"
+    "batteryFull": "Полный",
+    "settings": "Настройки",
+    "language": "Язык",
+    "languageSystem": "Как в системе",
+    "color": "Цвет",
+    "done": "Готово",
+    "colorOrange": "Оранжевый",
+    "colorBlue": "Синий",
+    "colorGreen": "Зелёный",
+    "colorPurple": "Фиолетовый",
+    "colorPink": "Розовый",
+    "colorTeal": "Бирюзовый"
   },
   "sl": {
     "heroCopy": "USB napajanje ostane vključeno. Polnjenje baterije poteka na ravni jedra.",
@@ -1732,7 +2095,18 @@ export const MESSAGES = {
     "errSaveState": "Shranjevanje stanja zagona ni uspelo.",
     "batteryCharging": "Polnjenje",
     "batteryNotCharging": "Ne polni",
-    "batteryFull": "Polno"
+    "batteryFull": "Polno",
+    "settings": "Nastavitve",
+    "language": "Jezik",
+    "languageSystem": "Sledi sistemu",
+    "color": "Barva",
+    "done": "Končano",
+    "colorOrange": "Oranžna",
+    "colorBlue": "Modra",
+    "colorGreen": "Zelena",
+    "colorPurple": "Vijolična",
+    "colorPink": "Roza",
+    "colorTeal": "Turkizna"
   },
   "sr": {
     "heroCopy": "УСБ напајање остаје укључено. Пуњење батерије се одржава на нивоу кернела.",
@@ -1783,7 +2157,18 @@ export const MESSAGES = {
     "errSaveState": "Чување стања покретања није успело.",
     "batteryCharging": "Пуњење",
     "batteryNotCharging": "Не пуни се",
-    "batteryFull": "Пун"
+    "batteryFull": "Пун",
+    "settings": "Подешавања",
+    "language": "Језик",
+    "languageSystem": "Прати систем",
+    "color": "Боја",
+    "done": "Готово",
+    "colorOrange": "Наранџаста",
+    "colorBlue": "Плава",
+    "colorGreen": "Зелена",
+    "colorPurple": "Љубичаста",
+    "colorPink": "Ружичаста",
+    "colorTeal": "Тириз"
   },
   "te": {
     "heroCopy": "USB పవర్ ఆన్‌లో ఉంటుంది. బ్యాటరీ ఛార్జింగ్ కెర్నల్ స్థాయిలో నిర్వహించబడుతుంది.",
@@ -1834,7 +2219,18 @@ export const MESSAGES = {
     "errSaveState": "బూట్ స్థితిని సేవ్ చేయడంలో విఫలమైంది.",
     "batteryCharging": "ఛార్జింగ్",
     "batteryNotCharging": "ఛార్జింగ్ లేదు",
-    "batteryFull": "పూర్తి"
+    "batteryFull": "పూర్తి",
+    "settings": "సెట్టింగ్‌లు",
+    "language": "భాష",
+    "languageSystem": "సిస్టమ్‌ను అనుసరించు",
+    "color": "రంగు",
+    "done": "పూర్తయింది",
+    "colorOrange": "నారింజ",
+    "colorBlue": "నీలం",
+    "colorGreen": "ఆకుపచ్చ",
+    "colorPurple": "ఊదా",
+    "colorPink": "గులాబీ",
+    "colorTeal": "టీల్"
   },
   "th": {
     "heroCopy": "ไฟ USB ยังคงเปิดอยู่ การชาร์จแบตเตอรี่จะอยู่ที่ระดับเคอร์เนล",
@@ -1885,7 +2281,18 @@ export const MESSAGES = {
     "errSaveState": "ไม่สามารถบันทึกสถานะการบูตได้",
     "batteryCharging": "กำลังชาร์จ",
     "batteryNotCharging": "ไม่ชาร์จ",
-    "batteryFull": "เต็ม"
+    "batteryFull": "เต็ม",
+    "settings": "การตั้งค่า",
+    "language": "ภาษา",
+    "languageSystem": "ตามระบบ",
+    "color": "สี",
+    "done": "เสร็จสิ้น",
+    "colorOrange": "ส้ม",
+    "colorBlue": "น้ำเงิน",
+    "colorGreen": "เขียว",
+    "colorPurple": "ม่วง",
+    "colorPink": "ชมพู",
+    "colorTeal": "เขียวน้ำทะเล"
   },
   "tk": {
     "heroCopy": "USB güýji saklanýar. Batareýa zarýad bermek ýadro derejesinde geçirilýär.",
@@ -1936,7 +2343,18 @@ export const MESSAGES = {
     "errSaveState": "Bootagdaýy ýatda saklamady",
     "batteryCharging": "Zarýad bermek",
     "batteryNotCharging": "Zarýad berilmeýär",
-    "batteryFull": "Doly"
+    "batteryFull": "Doly",
+    "settings": "Sazlamalar",
+    "language": "Dil",
+    "languageSystem": "Ulgama eýer",
+    "color": "Reňk",
+    "done": "Taýýar",
+    "colorOrange": "Mämişi",
+    "colorBlue": "Gök",
+    "colorGreen": "Ýaşyl",
+    "colorPurple": "Gyrmyzy",
+    "colorPink": "Gülgüne",
+    "colorTeal": "Firuza"
   },
   "tr": {
     "heroCopy": "USB gücü açık kalır. Pil şarjı çekirdek seviyesinde tutulur.",
@@ -1987,7 +2405,18 @@ export const MESSAGES = {
     "errSaveState": "Önyükleme durumu kaydedilemedi.",
     "batteryCharging": "Şarj etme",
     "batteryNotCharging": "Şarj olmuyor",
-    "batteryFull": "Tam dolu"
+    "batteryFull": "Tam dolu",
+    "settings": "Ayarlar",
+    "language": "Dil",
+    "languageSystem": "Sistemi izle",
+    "color": "Renk",
+    "done": "Bitti",
+    "colorOrange": "Turuncu",
+    "colorBlue": "Mavi",
+    "colorGreen": "Yeşil",
+    "colorPurple": "Mor",
+    "colorPink": "Pembe",
+    "colorTeal": "Turkuaz"
   },
   "uk": {
     "heroCopy": "Живлення USB залишається ввімкненим. Зарядка акумулятора проводиться на рівні ядра.",
@@ -2038,7 +2467,18 @@ export const MESSAGES = {
     "errSaveState": "Не вдалося зберегти стан завантаження.",
     "batteryCharging": "Зарядка",
     "batteryNotCharging": "Не заряджається",
-    "batteryFull": "Повний"
+    "batteryFull": "Повний",
+    "settings": "Налаштування",
+    "language": "Мова",
+    "languageSystem": "Як у системі",
+    "color": "Колір",
+    "done": "Готово",
+    "colorOrange": "Помаранчевий",
+    "colorBlue": "Синій",
+    "colorGreen": "Зелений",
+    "colorPurple": "Фіолетовий",
+    "colorPink": "Рожевий",
+    "colorTeal": "Бірюзовий"
   },
   "vi": {
     "heroCopy": "Nguồn USB vẫn bật. Việc sạc pin được giữ ở cấp độ kernel.",
@@ -2089,7 +2529,18 @@ export const MESSAGES = {
     "errSaveState": "Không lưu được trạng thái khởi động.",
     "batteryCharging": "Sạc",
     "batteryNotCharging": "Không sạc",
-    "batteryFull": "Đầy"
+    "batteryFull": "Đầy",
+    "settings": "Cài đặt",
+    "language": "Ngôn ngữ",
+    "languageSystem": "Theo hệ thống",
+    "color": "Màu sắc",
+    "done": "Xong",
+    "colorOrange": "Cam",
+    "colorBlue": "Xanh dương",
+    "colorGreen": "Xanh lá",
+    "colorPurple": "Tím",
+    "colorPink": "Hồng",
+    "colorTeal": "Xanh ngọc"
   },
   "zh-CN": {
     "heroCopy": "USB 电源保持开启状态。电池充电是在内核级别进行的。",
@@ -2140,7 +2591,18 @@ export const MESSAGES = {
     "errSaveState": "无法保存启动状态。",
     "batteryCharging": "充电",
     "batteryNotCharging": "不充电",
-    "batteryFull": "满的"
+    "batteryFull": "满的",
+    "settings": "设置",
+    "language": "语言",
+    "languageSystem": "跟随系统",
+    "color": "颜色",
+    "done": "完成",
+    "colorOrange": "橙色",
+    "colorBlue": "蓝色",
+    "colorGreen": "绿色",
+    "colorPurple": "紫色",
+    "colorPink": "粉色",
+    "colorTeal": "青色"
   },
   "zh-HK": {
     "heroCopy": "USB 電源可保持開啟。電池充電是在核心層級進行的。",
@@ -2191,7 +2653,18 @@ export const MESSAGES = {
     "errSaveState": "無法儲存啟動狀態。",
     "batteryCharging": "充電",
     "batteryNotCharging": "不充電",
-    "batteryFull": "滿的"
+    "batteryFull": "滿的",
+    "settings": "設定",
+    "language": "語言",
+    "languageSystem": "跟隨系統",
+    "color": "顏色",
+    "done": "完成",
+    "colorOrange": "橙色",
+    "colorBlue": "藍色",
+    "colorGreen": "綠色",
+    "colorPurple": "紫色",
+    "colorPink": "粉紅色",
+    "colorTeal": "青色"
   },
   "zh-TW": {
     "heroCopy": "USB 電源可保持開啟。電池充電是在核心層級進行的。",
@@ -2242,7 +2715,18 @@ export const MESSAGES = {
     "errSaveState": "無法儲存啟動狀態。",
     "batteryCharging": "充電",
     "batteryNotCharging": "不充電",
-    "batteryFull": "滿的"
+    "batteryFull": "滿的",
+    "settings": "設定",
+    "language": "語言",
+    "languageSystem": "跟隨系統",
+    "color": "顏色",
+    "done": "完成",
+    "colorOrange": "橘色",
+    "colorBlue": "藍色",
+    "colorGreen": "綠色",
+    "colorPurple": "紫色",
+    "colorPink": "粉紅色",
+    "colorTeal": "青色"
   }
 };
 export const RTL_LOCALES = ['ar', 'fa', 'he'];

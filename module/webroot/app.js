@@ -11,7 +11,45 @@ const BATTERY_CAPACITY = '/sys/class/power_supply/battery/capacity';
 const STATE_DIR = '/data/adb/bypass-charging';
 const STATE_FILE = `${STATE_DIR}/state`;
 
-function detectLocale() {
+const LANG_KEY = 'bp.lang';
+const COLOR_KEY = 'bp.color';
+
+const PALETTES = {
+  orange: { h: 25, s: 85, label: 'colorOrange' },
+  blue: { h: 218, s: 80, label: 'colorBlue' },
+  green: { h: 142, s: 60, label: 'colorGreen' },
+  purple: { h: 280, s: 65, label: 'colorPurple' },
+  pink: { h: 330, s: 70, label: 'colorPink' },
+  teal: { h: 178, s: 60, label: 'colorTeal' },
+};
+
+function readSetting(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeSetting(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* storage unavailable; keep in-memory */
+  }
+}
+
+let langPref = readSetting(LANG_KEY, 'system');
+if (langPref !== 'system' && !Object.prototype.hasOwnProperty.call(MESSAGES, langPref)) {
+  langPref = 'system';
+}
+let colorPref = readSetting(COLOR_KEY, 'orange');
+if (!Object.prototype.hasOwnProperty.call(PALETTES, colorPref)) {
+  colorPref = 'orange';
+}
+
+function systemLocale() {
   const tags = [navigator.language, ...(Array.isArray(navigator.languages) ? navigator.languages : [])]
     .filter(Boolean)
     .map((tag) => String(tag).replace('_', '-').toLowerCase());
@@ -29,9 +67,118 @@ function detectLocale() {
   return 'en';
 }
 
-const locale = detectLocale();
-const strings = MESSAGES[locale] || MESSAGES.en;
-const t = (key) => strings[key] ?? MESSAGES.en[key] ?? key;
+let locale = langPref === 'system' ? systemLocale() : langPref;
+
+function t(key) {
+  const strings = MESSAGES[locale] || MESSAGES.en;
+  return strings[key] ?? MESSAGES.en[key] ?? key;
+}
+
+function applyPalette(name) {
+  const root = document.documentElement;
+  const vars = [
+    '--md-sys-color-primary', '--md-sys-color-on-primary',
+    '--md-sys-color-primary-container', '--md-sys-color-on-primary-container',
+    '--md-sys-color-secondary', '--md-sys-color-on-secondary',
+    '--md-sys-color-secondary-container', '--md-sys-color-on-secondary-container',
+    '--md-sys-color-tertiary', '--md-sys-color-on-tertiary',
+    '--md-sys-color-tertiary-container', '--md-sys-color-on-tertiary-container',
+    '--md-sys-color-inverse-primary',
+  ];
+  const palette = PALETTES[name];
+  if (!palette || name === 'orange') {
+    vars.forEach((v) => root.style.removeProperty(v));
+    return;
+  }
+  const { h, s } = palette;
+  const t3 = (h + 50) % 360;
+  const set = (name, light, dark) => root.style.setProperty(`--md-sys-color-${name}`, `light-dark(${light}, ${dark})`);
+  set('primary', `hsl(${h} ${s}% 40%)`, `hsl(${h} ${Math.round(s * 0.75)}% 78%)`);
+  set('on-primary', '#ffffff', `hsl(${h} ${Math.round(s * 0.6)}% 22%)`);
+  set('primary-container', `hsl(${h} ${Math.round(s * 0.85)}% 90%)`, `hsl(${h} ${Math.round(s * 0.6)}% 32%)`);
+  set('on-primary-container', `hsl(${h} ${Math.round(s * 0.7)}% 20%)`, `hsl(${h} ${Math.round(s * 0.7)}% 90%)`);
+  set('secondary', `hsl(${h} 22% 42%)`, `hsl(${h} 22% 80%)`);
+  set('on-secondary', '#ffffff', `hsl(${h} 22% 24%)`);
+  set('secondary-container', `hsl(${h} 24% 90%)`, `hsl(${h} 20% 30%)`);
+  set('on-secondary-container', `hsl(${h} 24% 20%)`, `hsl(${h} 22% 90%)`);
+  set('tertiary', `hsl(${t3} ${Math.round(s * 0.6)}% 42%)`, `hsl(${t3} ${Math.round(s * 0.55)}% 78%)`);
+  set('on-tertiary', '#ffffff', `hsl(${t3} 30% 26%)`);
+  set('tertiary-container', `hsl(${t3} ${Math.round(s * 0.55)}% 88%)`, `hsl(${t3} 35% 30%)`);
+  set('on-tertiary-container', `hsl(${t3} ${Math.round(s * 0.5)}% 20%)`, `hsl(${t3} 40% 90%)`);
+  set('inverse-primary', `hsl(${h} ${s}% 78%)`, `hsl(${h} ${s}% 40%)`);
+}
+
+applyPalette(colorPref);
+
+const ui = {
+  card: document.getElementById('controlCard'),
+  switch: document.getElementById('bypassSwitch'),
+  refresh: document.getElementById('refreshBtn'),
+  stateLabel: document.getElementById('stateLabel'),
+  stateTitle: document.getElementById('stateTitle'),
+  stateDesc: document.getElementById('stateDesc'),
+  capacity: document.getElementById('capacity'),
+  batteryStatus: document.getElementById('batteryStatus'),
+  nodeState: document.getElementById('nodeState'),
+  toast: document.getElementById('toast'),
+  settingsBtn: document.getElementById('settingsBtn'),
+  settingsDialog: document.getElementById('settingsDialog'),
+  settingsDone: document.getElementById('settingsDone'),
+  languageSelect: document.getElementById('languageSelect'),
+  colorSwatches: document.getElementById('colorSwatches'),
+};
+
+function languageName(code) {
+  try {
+    const names = new Intl.DisplayNames([code], { type: 'language' });
+    return names.of(code) || code;
+  } catch {
+    return code;
+  }
+}
+
+function buildLanguageSelect() {
+  if (!ui.languageSelect) return;
+  ui.languageSelect.innerHTML = '';
+  const systemOption = document.createElement('md-select-option');
+  systemOption.value = 'system';
+  systemOption.setAttribute('headline', t('languageSystem'));
+  if (langPref === 'system') systemOption.selected = true;
+  ui.languageSelect.appendChild(systemOption);
+  for (const code of Object.keys(MESSAGES)) {
+    const option = document.createElement('md-select-option');
+    option.value = code;
+    option.setAttribute('headline', languageName(code));
+    if (langPref === code) option.selected = true;
+    ui.languageSelect.appendChild(option);
+  }
+  ui.languageSelect.value = langPref;
+}
+
+function buildColorSwatches() {
+  if (!ui.colorSwatches) return;
+  ui.colorSwatches.innerHTML = '';
+  for (const [name, palette] of Object.entries(PALETTES)) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'swatch';
+    btn.dataset.color = name;
+    btn.setAttribute('role', 'radio');
+    btn.setAttribute('aria-checked', name === colorPref ? 'true' : 'false');
+    btn.setAttribute('aria-label', t(palette.label));
+    btn.title = t(palette.label);
+    btn.style.setProperty('--sw-h', palette.h);
+    btn.style.setProperty('--sw-s', `${palette.s}%`);
+    btn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>';
+    btn.addEventListener('click', () => {
+      colorPref = name;
+      writeSetting(COLOR_KEY, name);
+      applyPalette(name);
+      buildColorSwatches();
+    });
+    ui.colorSwatches.appendChild(btn);
+  }
+}
 
 function applyStaticTranslations() {
   document.documentElement.lang = locale;
@@ -45,22 +192,28 @@ function applyStaticTranslations() {
   document.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
     el.setAttribute('aria-label', t(el.dataset.i18nAriaLabel));
   });
+  document.querySelectorAll('[data-i18n-label]').forEach((el) => {
+    el.setAttribute('label', t(el.dataset.i18nLabel));
+  });
 }
 
-applyStaticTranslations();
+let lastFields = null;
+let lastError = null;
 
-const ui = {
-  card: document.getElementById('controlCard'),
-  switch: document.getElementById('bypassSwitch'),
-  refresh: document.getElementById('refreshBtn'),
-  stateLabel: document.getElementById('stateLabel'),
-  stateTitle: document.getElementById('stateTitle'),
-  stateDesc: document.getElementById('stateDesc'),
-  capacity: document.getElementById('capacity'),
-  batteryStatus: document.getElementById('batteryStatus'),
-  nodeState: document.getElementById('nodeState'),
-  toast: document.getElementById('toast'),
-};
+function setLanguage(pref) {
+  langPref = pref === 'system' || Object.prototype.hasOwnProperty.call(MESSAGES, pref) ? pref : 'system';
+  writeSetting(LANG_KEY, langPref);
+  locale = langPref === 'system' ? systemLocale() : langPref;
+  buildLanguageSelect();
+  buildColorSwatches();
+  applyStaticTranslations();
+  if (lastFields) renderStatus(lastFields);
+  else if (lastError) renderError(lastError.titleKey, lastError.detailKey, lastError.detail);
+}
+
+buildLanguageSelect();
+buildColorSwatches();
+applyStaticTranslations();
 
 const bridge = typeof ksu !== 'undefined' && typeof ksu.exec === 'function';
 let supported = false;
@@ -197,13 +350,14 @@ function renderUnsupported() {
   syncControls();
 }
 
-function renderError(title, detail) {
+function renderError(titleKey, detailKey, detail) {
+  lastError = { titleKey, detailKey, detail };
   supported = false;
   bypassOn = false;
   ui.card.dataset.state = 'error';
   ui.stateLabel.textContent = t('problem');
-  ui.stateTitle.textContent = title;
-  ui.stateDesc.textContent = detail;
+  ui.stateTitle.textContent = t(titleKey);
+  ui.stateDesc.textContent = detail || (detailKey ? t(detailKey) : '');
   ui.capacity.textContent = '—';
   ui.batteryStatus.textContent = '—';
   ui.nodeState.textContent = t('unknown');
@@ -213,6 +367,7 @@ function renderError(title, detail) {
 }
 
 function renderStatus(fields) {
+  lastFields = fields;
   if (fields.supported !== '1') {
     renderUnsupported();
     return;
@@ -234,12 +389,12 @@ function renderStatus(fields) {
 
 async function loadStatus() {
   if (!bridge) {
-    renderError(t('mustOpenFromKsu'), t('bridgeMissingDesc'));
+    renderError('mustOpenFromKsu', 'bridgeMissingDesc');
     return;
   }
   const result = await exec(STATUS_CMD);
   if (result.errno !== 0) {
-    renderError(t('readFailed'), result.stderr.trim() || t('shellFailed'));
+    renderError('readFailed', 'shellFailed', result.stderr.trim());
     return;
   }
   renderStatus(parseFields(result.stdout));
@@ -252,7 +407,7 @@ async function runBusy(task) {
   try {
     await task();
   } catch (error) {
-    renderError(t('unexpectedError'), error && error.message ? error.message : String(error));
+    renderError('unexpectedError', null, error && error.message ? error.message : String(error));
   } finally {
     busy = false;
     syncControls();
@@ -284,6 +439,22 @@ ui.refresh.addEventListener('click', () => {
     await loadStatus();
   });
 });
+
+if (ui.settingsBtn && ui.settingsDialog) {
+  ui.settingsBtn.addEventListener('click', () => {
+    ui.settingsDialog.show();
+  });
+}
+if (ui.settingsDone && ui.settingsDialog) {
+  ui.settingsDone.addEventListener('click', () => {
+    ui.settingsDialog.close();
+  });
+}
+if (ui.languageSelect) {
+  ui.languageSelect.addEventListener('change', () => {
+    setLanguage(ui.languageSelect.value);
+  });
+}
 
 runBusy(async () => {
   await loadStatus();

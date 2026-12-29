@@ -314,6 +314,9 @@ md-gb-card.metric-card::part(card) { border-radius: 26px; height: 100%; }
   font-variant-numeric: tabular-nums;
 }
 .metric-value-small { font-size: 1.05rem; line-height: 1.2; letter-spacing: -0.015em; font-weight: 700; }
+.metric-value-medium { font-size: clamp(1.75rem, 7.3vw, 2.15rem); letter-spacing: -0.04em; }
+.metric-unit { margin-left: 3px; color: var(--md-sys-color-on-surface-variant); font-size: 0.48em; font-weight: 700; letter-spacing: 0; }
+.metric-mini .metric-body { min-height: 102px; }
 .metric-value-small[data-state="ok"] { color: var(--md-sys-color-secondary); }
 .metric-value-small[data-state="error"] { color: var(--md-sys-color-error); }
 .metric-sub { color: var(--md-sys-color-on-surface-variant); font-size: 0.8rem; line-height: 1.3; }

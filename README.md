@@ -153,7 +153,11 @@ fi
 - Follows the system light/dark theme.
 - Locale catalog: `module/webroot/locales.js` (`id`/`en` hand-written, other
   locales machine-translated).
-- Shows capacity/status from the battery power supply and live node state.
+- Shows capacity/status from the battery power supply, battery temperature
+  (`/sys/class/power_supply/battery/temp`, 0.1 °C), current
+  (`/sys/class/power_supply/battery/current_now` or
+  `/sys/class/power_supply/current_now`, µA converted to signed mA; negative
+  while charging), and live node state.
 - `Material Web` is Apache-2.0; license kept at
   `module/webroot/LICENSE.material-web`.
 

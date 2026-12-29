@@ -8,6 +8,12 @@ const NODES = [
 const NODE_LIST = NODES.map((n) => `'${n}'`).join(' ');
 const BATTERY_STATUS = '/sys/class/power_supply/battery/status';
 const BATTERY_CAPACITY = '/sys/class/power_supply/battery/capacity';
+const BATTERY_TEMP = '/sys/class/power_supply/battery/temp';
+const CURRENT_NODES = [
+  '/sys/class/power_supply/battery/current_now',
+  '/sys/class/power_supply/current_now',
+];
+const CURRENT_LIST = CURRENT_NODES.map((n) => `'${n}'`).join(' ');
 const STATE_DIR = '/data/adb/bypass-charging';
 const STATE_FILE = `${STATE_DIR}/state`;
 
@@ -178,6 +184,8 @@ const ui = {
   stateDesc: document.getElementById('stateDesc'),
   capacity: document.getElementById('capacity'),
   batteryStatus: document.getElementById('batteryStatus'),
+  temperature: document.getElementById('temperature'),
+  currentNow: document.getElementById('currentNow'),
   nodeState: document.getElementById('nodeState'),
   toast: document.getElementById('toast'),
   settingsBtn: document.getElementById('settingsBtn'),
@@ -327,6 +335,10 @@ const STATUS_CMD = [
   "  printf 'node_path=%s\\n' \"$node\"",
   `  printf 'battery_status=%s\\n' "$(cat ${BATTERY_STATUS} 2>/dev/null)"`,
   `  printf 'capacity=%s\\n' "$(cat ${BATTERY_CAPACITY} 2>/dev/null)"`,
+  `  printf 'temp=%s\\n' "$(cat ${BATTERY_TEMP} 2>/dev/null)"`,
+  '  cpath=',
+  `  for p in ${CURRENT_LIST}; do [ -e "$p" ] && { cpath=$p; break; }; done`,
+  `  if [ -n "$cpath" ]; then printf 'current_now=%s\\n' "$(cat "$cpath" 2>/dev/null)"; fi`,
   'else',
   "  printf 'supported=0\\n'",
   'fi',
@@ -390,6 +402,19 @@ function parseFields(text) {
   return fields;
 }
 
+function formatTemperature(raw) {
+  const n = Number(String(raw ?? '').trim());
+  if (!String(raw ?? '').trim() || !Number.isFinite(n)) return '—';
+  return (n / 10).toFixed(1);
+}
+
+function formatCurrent(raw) {
+  const n = Number(String(raw ?? '').trim());
+  if (!String(raw ?? '').trim() || !Number.isFinite(n)) return '—';
+  const ma = n / 1000;
+  return Number.isInteger(ma) ? String(ma) : ma.toFixed(1);
+}
+
 function batteryStatusLabel(raw) {
   const labels = {
     Charging: t('batteryCharging'),
@@ -438,6 +463,8 @@ function renderUnsupported() {
   ui.stateDesc.textContent = t('nodeMissingDesc');
   ui.capacity.textContent = '—';
   ui.batteryStatus.textContent = '—';
+  if (ui.temperature) ui.temperature.textContent = '—';
+  if (ui.currentNow) ui.currentNow.textContent = '—';
   ui.nodeState.textContent = t('missing');
   ui.nodeState.dataset.state = 'error';
   if (ui.switch) ui.switch.selected = false;
@@ -454,6 +481,8 @@ function renderError(titleKey, detailKey, detail) {
   ui.stateDesc.textContent = detail || (detailKey ? t(detailKey) : '');
   ui.capacity.textContent = '—';
   ui.batteryStatus.textContent = '—';
+  if (ui.temperature) ui.temperature.textContent = '—';
+  if (ui.currentNow) ui.currentNow.textContent = '—';
   ui.nodeState.textContent = t('unknown');
   ui.nodeState.dataset.state = 'error';
   if (ui.switch) ui.switch.selected = false;
@@ -472,6 +501,8 @@ function renderStatus(fields) {
   ui.card.dataset.state = bypassOn ? 'active' : 'idle';
   ui.capacity.textContent = fields.capacity ? `${fields.capacity}%` : '—';
   ui.batteryStatus.textContent = batteryStatusLabel(fields.battery_status);
+  if (ui.temperature) ui.temperature.textContent = formatTemperature(fields.temp);
+  if (ui.currentNow) ui.currentNow.textContent = formatCurrent(fields.current_now);
   ui.nodeState.textContent = t('present');
   ui.nodeState.dataset.state = 'ok';
   ui.stateLabel.textContent = bypassOn ? t('activeLabel') : t('inactiveLabel');

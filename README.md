@@ -6,9 +6,16 @@ bypass charging toggle. Supports `/sys/kernel/bypass_charge/bypass_charging`
 
 ## Preview
 
-| Active (light) | Idle (light) | Active (dark) | Settings |
-| --- | --- | --- | --- |
-| ![Active state](screenshots/active-light.png) | ![Idle state](screenshots/idle-light.png) | ![Active dark](screenshots/active-dark.png) | ![Settings](screenshots/settings-light.png) |
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/active-light.png" alt="Active (light)" width="280"><br><sub>Active — light</sub></td>
+    <td align="center"><img src="screenshots/idle-light.png" alt="Idle (light)" width="280"><br><sub>Idle — light</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/active-dark.png" alt="Active (dark)" width="280"><br><sub>Active — dark</sub></td>
+    <td align="center"><img src="screenshots/settings-light.png" alt="Settings" width="280"><br><sub>Settings — language, color, background</sub></td>
+  </tr>
+</table>
 
 ## Requirements
 

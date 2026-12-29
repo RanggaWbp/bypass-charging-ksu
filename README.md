@@ -50,7 +50,8 @@ does not require a reboot.
 so KernelSU/BakaSU Manager shows an update notification when a newer
 `versionCode` is published. Pushing a `v*` tag runs the release workflow,
 publishes the module zip as a GitHub release, and refreshes `update.json` on
-`main` with the new version and zip URL.
+`main` with the new version and zip URL. The update dialog's changelog is
+fetched from the raw `CHANGELOG.md` link in `update.json`.
 
 The switch writes `1`/`0` to the sysfs node immediately and saves the chosen
 state to `/data/adb/bypass-charging/state`. `service.sh` re-applies that value

@@ -48,7 +48,7 @@ jobs:
             "version": "${version}",
             "versionCode": ${code},
             "zipUrl": "${zip_url}",
-            "changelog": "https://github.com/${GITHUB_REPOSITORY}/releases/tag/${GITHUB_REF_NAME}",
+            "changelog": "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/CHANGELOG.md",
             "support": "https://github.com/${GITHUB_REPOSITORY}/issues"
           }
           EOF

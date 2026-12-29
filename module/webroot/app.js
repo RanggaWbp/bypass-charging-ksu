@@ -525,6 +525,25 @@ async function loadStatus() {
   renderStatus(parseFields(result.stdout));
 }
 
+let pollBusy = false;
+
+async function pollStatus() {
+  if (!bridge || busy || pollBusy || document.hidden) return;
+  pollBusy = true;
+  try {
+    const result = await exec(STATUS_CMD);
+    if (result.errno === 0) renderStatus(parseFields(result.stdout));
+  } finally {
+    pollBusy = false;
+  }
+}
+
+const POLL_MS = 1000;
+setInterval(pollStatus, POLL_MS);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) pollStatus();
+});
+
 async function runBusy(task) {
   if (busy) return;
   busy = true;

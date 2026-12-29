@@ -154,6 +154,8 @@ fi
 - Follows the system light/dark theme.
 - Locale catalog: `module/webroot/locales.js` (`id`/`en` hand-written, other
   locales machine-translated).
+- Live values (capacity, status, temperature, current, node state) refresh
+  automatically every second while the WebUI is open.
 - Shows capacity/status from the battery power supply, battery temperature
   (`/sys/class/power_supply/battery/temp`, 0.1 °C), current
   (`/sys/class/power_supply/battery/current_now` or

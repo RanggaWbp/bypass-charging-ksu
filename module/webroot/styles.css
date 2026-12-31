@@ -118,6 +118,178 @@
   --md-sys-color-surface-container-highest: var(--surfaceContainerHighest, light-dark(#ebe0d8, #3b332e));
 }
 
+/* Preset palettes: selected before first paint by theme.js. */
+:root[data-color="blue"] {
+  --md-sys-color-primary: light-dark(hsl(218 80% 40%), hsl(218 60% 78%));
+  --md-sys-color-on-primary: light-dark(#ffffff, hsl(218 48% 22%));
+  --md-sys-color-primary-container: light-dark(hsl(218 68% 90%), hsl(218 48% 32%));
+  --md-sys-color-on-primary-container: light-dark(hsl(218 56% 20%), hsl(218 56% 90%));
+  --md-sys-color-secondary: light-dark(hsl(218 22% 42%), hsl(218 22% 80%));
+  --md-sys-color-on-secondary: light-dark(#ffffff, hsl(218 22% 24%));
+  --md-sys-color-secondary-container: light-dark(hsl(218 24% 90%), hsl(218 20% 30%));
+  --md-sys-color-on-secondary-container: light-dark(hsl(218 24% 20%), hsl(218 22% 90%));
+  --md-sys-color-tertiary: light-dark(hsl(268 48% 42%), hsl(268 44% 78%));
+  --md-sys-color-on-tertiary: light-dark(#ffffff, hsl(268 30% 26%));
+  --md-sys-color-tertiary-container: light-dark(hsl(268 44% 88%), hsl(268 35% 30%));
+  --md-sys-color-on-tertiary-container: light-dark(hsl(268 40% 20%), hsl(268 40% 90%));
+  --md-sys-color-inverse-primary: light-dark(hsl(218 80% 78%), hsl(218 80% 40%));
+}
+
+:root[data-color="green"] {
+  --md-sys-color-primary: light-dark(hsl(142 60% 40%), hsl(142 45% 78%));
+  --md-sys-color-on-primary: light-dark(#ffffff, hsl(142 36% 22%));
+  --md-sys-color-primary-container: light-dark(hsl(142 51% 90%), hsl(142 36% 32%));
+  --md-sys-color-on-primary-container: light-dark(hsl(142 42% 20%), hsl(142 42% 90%));
+  --md-sys-color-secondary: light-dark(hsl(142 22% 42%), hsl(142 22% 80%));
+  --md-sys-color-on-secondary: light-dark(#ffffff, hsl(142 22% 24%));
+  --md-sys-color-secondary-container: light-dark(hsl(142 24% 90%), hsl(142 20% 30%));
+  --md-sys-color-on-secondary-container: light-dark(hsl(142 24% 20%), hsl(142 22% 90%));
+  --md-sys-color-tertiary: light-dark(hsl(192 36% 42%), hsl(192 33% 78%));
+  --md-sys-color-on-tertiary: light-dark(#ffffff, hsl(192 30% 26%));
+  --md-sys-color-tertiary-container: light-dark(hsl(192 33% 88%), hsl(192 35% 30%));
+  --md-sys-color-on-tertiary-container: light-dark(hsl(192 30% 20%), hsl(192 40% 90%));
+  --md-sys-color-inverse-primary: light-dark(hsl(142 60% 78%), hsl(142 60% 40%));
+}
+
+:root[data-color="purple"] {
+  --md-sys-color-primary: light-dark(hsl(280 65% 40%), hsl(280 49% 78%));
+  --md-sys-color-on-primary: light-dark(#ffffff, hsl(280 39% 22%));
+  --md-sys-color-primary-container: light-dark(hsl(280 55% 90%), hsl(280 39% 32%));
+  --md-sys-color-on-primary-container: light-dark(hsl(280 46% 20%), hsl(280 46% 90%));
+  --md-sys-color-secondary: light-dark(hsl(280 22% 42%), hsl(280 22% 80%));
+  --md-sys-color-on-secondary: light-dark(#ffffff, hsl(280 22% 24%));
+  --md-sys-color-secondary-container: light-dark(hsl(280 24% 90%), hsl(280 20% 30%));
+  --md-sys-color-on-secondary-container: light-dark(hsl(280 24% 20%), hsl(280 22% 90%));
+  --md-sys-color-tertiary: light-dark(hsl(330 39% 42%), hsl(330 36% 78%));
+  --md-sys-color-on-tertiary: light-dark(#ffffff, hsl(330 30% 26%));
+  --md-sys-color-tertiary-container: light-dark(hsl(330 36% 88%), hsl(330 35% 30%));
+  --md-sys-color-on-tertiary-container: light-dark(hsl(330 33% 20%), hsl(330 40% 90%));
+  --md-sys-color-inverse-primary: light-dark(hsl(280 65% 78%), hsl(280 65% 40%));
+}
+
+:root[data-color="pink"] {
+  --md-sys-color-primary: light-dark(hsl(330 70% 40%), hsl(330 53% 78%));
+  --md-sys-color-on-primary: light-dark(#ffffff, hsl(330 42% 22%));
+  --md-sys-color-primary-container: light-dark(hsl(330 60% 90%), hsl(330 42% 32%));
+  --md-sys-color-on-primary-container: light-dark(hsl(330 49% 20%), hsl(330 49% 90%));
+  --md-sys-color-secondary: light-dark(hsl(330 22% 42%), hsl(330 22% 80%));
+  --md-sys-color-on-secondary: light-dark(#ffffff, hsl(330 22% 24%));
+  --md-sys-color-secondary-container: light-dark(hsl(330 24% 90%), hsl(330 20% 30%));
+  --md-sys-color-on-secondary-container: light-dark(hsl(330 24% 20%), hsl(330 22% 90%));
+  --md-sys-color-tertiary: light-dark(hsl(20 42% 42%), hsl(20 39% 78%));
+  --md-sys-color-on-tertiary: light-dark(#ffffff, hsl(20 30% 26%));
+  --md-sys-color-tertiary-container: light-dark(hsl(20 39% 88%), hsl(20 35% 30%));
+  --md-sys-color-on-tertiary-container: light-dark(hsl(20 35% 20%), hsl(20 40% 90%));
+  --md-sys-color-inverse-primary: light-dark(hsl(330 70% 78%), hsl(330 70% 40%));
+}
+
+:root[data-color="teal"] {
+  --md-sys-color-primary: light-dark(hsl(178 60% 40%), hsl(178 45% 78%));
+  --md-sys-color-on-primary: light-dark(#ffffff, hsl(178 36% 22%));
+  --md-sys-color-primary-container: light-dark(hsl(178 51% 90%), hsl(178 36% 32%));
+  --md-sys-color-on-primary-container: light-dark(hsl(178 42% 20%), hsl(178 42% 90%));
+  --md-sys-color-secondary: light-dark(hsl(178 22% 42%), hsl(178 22% 80%));
+  --md-sys-color-on-secondary: light-dark(#ffffff, hsl(178 22% 24%));
+  --md-sys-color-secondary-container: light-dark(hsl(178 24% 90%), hsl(178 20% 30%));
+  --md-sys-color-on-secondary-container: light-dark(hsl(178 24% 20%), hsl(178 22% 90%));
+  --md-sys-color-tertiary: light-dark(hsl(228 36% 42%), hsl(228 33% 78%));
+  --md-sys-color-on-tertiary: light-dark(#ffffff, hsl(228 30% 26%));
+  --md-sys-color-tertiary-container: light-dark(hsl(228 33% 88%), hsl(228 35% 30%));
+  --md-sys-color-on-tertiary-container: light-dark(hsl(228 30% 20%), hsl(228 40% 90%));
+  --md-sys-color-inverse-primary: light-dark(hsl(178 60% 78%), hsl(178 60% 40%));
+}
+
+/* Background presets. */
+:root[data-bg="neutral"] {
+  --md-sys-color-surface: light-dark(hsl(0 0% 97%), hsl(0 0% 10%));
+  --md-sys-color-on-surface: light-dark(hsl(0 0% 12%), hsl(0 0% 90%));
+  --md-sys-color-surface-variant: light-dark(hsl(0 0% 90%), hsl(0 0% 30%));
+  --md-sys-color-on-surface-variant: light-dark(hsl(0 0% 33%), hsl(0 0% 80%));
+  --md-sys-color-outline: light-dark(hsl(0 0% 52%), hsl(0 0% 62%));
+  --md-sys-color-outline-variant: light-dark(hsl(0 0% 82%), hsl(0 0% 30%));
+  --md-sys-color-surface-container-lowest: light-dark(hsl(0 0% 99%), hsl(0 0% 7%));
+  --md-sys-color-surface-container-low: light-dark(hsl(0 0% 96%), hsl(0 0% 12%));
+  --md-sys-color-surface-container: light-dark(hsl(0 0% 94%), hsl(0 0% 14%));
+  --md-sys-color-surface-container-high: light-dark(hsl(0 0% 92%), hsl(0 0% 18%));
+  --md-sys-color-surface-container-highest: light-dark(hsl(0 0% 90%), hsl(0 0% 22%));
+  --md-sys-color-surface-dim: light-dark(hsl(0 0% 86%), hsl(0 0% 10%));
+  --md-sys-color-surface-bright: light-dark(hsl(0 0% 99%), hsl(0 0% 26%));
+  --md-sys-color-inverse-surface: light-dark(hsl(0 0% 20%), hsl(0 0% 90%));
+  --md-sys-color-inverse-on-surface: light-dark(hsl(0 0% 95%), hsl(0 0% 20%));
+}
+
+:root[data-bg="blue"] {
+  --md-sys-color-surface: light-dark(hsl(218 28% 97%), hsl(218 17% 10%));
+  --md-sys-color-on-surface: light-dark(hsl(218 18% 12%), hsl(218 14% 90%));
+  --md-sys-color-surface-variant: light-dark(hsl(218 28% 90%), hsl(218 20% 30%));
+  --md-sys-color-on-surface-variant: light-dark(hsl(218 14% 33%), hsl(218 12% 80%));
+  --md-sys-color-outline: light-dark(hsl(218 12% 52%), hsl(218 10% 62%));
+  --md-sys-color-outline-variant: light-dark(hsl(218 20% 82%), hsl(218 20% 30%));
+  --md-sys-color-surface-container-lowest: light-dark(hsl(218 28% 99%), hsl(218 20% 7%));
+  --md-sys-color-surface-container-low: light-dark(hsl(218 28% 96%), hsl(218 20% 12%));
+  --md-sys-color-surface-container: light-dark(hsl(218 28% 94%), hsl(218 20% 14%));
+  --md-sys-color-surface-container-high: light-dark(hsl(218 28% 92%), hsl(218 20% 18%));
+  --md-sys-color-surface-container-highest: light-dark(hsl(218 28% 90%), hsl(218 20% 22%));
+  --md-sys-color-surface-dim: light-dark(hsl(218 28% 86%), hsl(218 17% 10%));
+  --md-sys-color-surface-bright: light-dark(hsl(218 28% 99%), hsl(218 20% 26%));
+  --md-sys-color-inverse-surface: light-dark(hsl(218 12% 20%), hsl(218 12% 90%));
+  --md-sys-color-inverse-on-surface: light-dark(hsl(218 28% 95%), hsl(218 14% 20%));
+}
+
+:root[data-bg="green"] {
+  --md-sys-color-surface: light-dark(hsl(142 22% 97%), hsl(142 13% 10%));
+  --md-sys-color-on-surface: light-dark(hsl(142 18% 12%), hsl(142 14% 90%));
+  --md-sys-color-surface-variant: light-dark(hsl(142 22% 90%), hsl(142 15% 30%));
+  --md-sys-color-on-surface-variant: light-dark(hsl(142 14% 33%), hsl(142 12% 80%));
+  --md-sys-color-outline: light-dark(hsl(142 12% 52%), hsl(142 10% 62%));
+  --md-sys-color-outline-variant: light-dark(hsl(142 15% 82%), hsl(142 15% 30%));
+  --md-sys-color-surface-container-lowest: light-dark(hsl(142 22% 99%), hsl(142 15% 7%));
+  --md-sys-color-surface-container-low: light-dark(hsl(142 22% 96%), hsl(142 15% 12%));
+  --md-sys-color-surface-container: light-dark(hsl(142 22% 94%), hsl(142 15% 14%));
+  --md-sys-color-surface-container-high: light-dark(hsl(142 22% 92%), hsl(142 15% 18%));
+  --md-sys-color-surface-container-highest: light-dark(hsl(142 22% 90%), hsl(142 15% 22%));
+  --md-sys-color-surface-dim: light-dark(hsl(142 22% 86%), hsl(142 13% 10%));
+  --md-sys-color-surface-bright: light-dark(hsl(142 22% 99%), hsl(142 15% 26%));
+  --md-sys-color-inverse-surface: light-dark(hsl(142 12% 20%), hsl(142 12% 90%));
+  --md-sys-color-inverse-on-surface: light-dark(hsl(142 22% 95%), hsl(142 14% 20%));
+}
+
+:root[data-bg="purple"] {
+  --md-sys-color-surface: light-dark(hsl(280 26% 97%), hsl(280 16% 10%));
+  --md-sys-color-on-surface: light-dark(hsl(280 18% 12%), hsl(280 14% 90%));
+  --md-sys-color-surface-variant: light-dark(hsl(280 26% 90%), hsl(280 18% 30%));
+  --md-sys-color-on-surface-variant: light-dark(hsl(280 14% 33%), hsl(280 12% 80%));
+  --md-sys-color-outline: light-dark(hsl(280 12% 52%), hsl(280 10% 62%));
+  --md-sys-color-outline-variant: light-dark(hsl(280 18% 82%), hsl(280 18% 30%));
+  --md-sys-color-surface-container-lowest: light-dark(hsl(280 26% 99%), hsl(280 18% 7%));
+  --md-sys-color-surface-container-low: light-dark(hsl(280 26% 96%), hsl(280 18% 12%));
+  --md-sys-color-surface-container: light-dark(hsl(280 26% 94%), hsl(280 18% 14%));
+  --md-sys-color-surface-container-high: light-dark(hsl(280 26% 92%), hsl(280 18% 18%));
+  --md-sys-color-surface-container-highest: light-dark(hsl(280 26% 90%), hsl(280 18% 22%));
+  --md-sys-color-surface-dim: light-dark(hsl(280 26% 86%), hsl(280 16% 10%));
+  --md-sys-color-surface-bright: light-dark(hsl(280 26% 99%), hsl(280 18% 26%));
+  --md-sys-color-inverse-surface: light-dark(hsl(280 12% 20%), hsl(280 12% 90%));
+  --md-sys-color-inverse-on-surface: light-dark(hsl(280 26% 95%), hsl(280 14% 20%));
+}
+
+:root[data-bg="pink"] {
+  --md-sys-color-surface: light-dark(hsl(330 28% 97%), hsl(330 17% 10%));
+  --md-sys-color-on-surface: light-dark(hsl(330 18% 12%), hsl(330 14% 90%));
+  --md-sys-color-surface-variant: light-dark(hsl(330 28% 90%), hsl(330 20% 30%));
+  --md-sys-color-on-surface-variant: light-dark(hsl(330 14% 33%), hsl(330 12% 80%));
+  --md-sys-color-outline: light-dark(hsl(330 12% 52%), hsl(330 10% 62%));
+  --md-sys-color-outline-variant: light-dark(hsl(330 20% 82%), hsl(330 20% 30%));
+  --md-sys-color-surface-container-lowest: light-dark(hsl(330 28% 99%), hsl(330 20% 7%));
+  --md-sys-color-surface-container-low: light-dark(hsl(330 28% 96%), hsl(330 20% 12%));
+  --md-sys-color-surface-container: light-dark(hsl(330 28% 94%), hsl(330 20% 14%));
+  --md-sys-color-surface-container-high: light-dark(hsl(330 28% 92%), hsl(330 20% 18%));
+  --md-sys-color-surface-container-highest: light-dark(hsl(330 28% 90%), hsl(330 20% 22%));
+  --md-sys-color-surface-dim: light-dark(hsl(330 28% 86%), hsl(330 17% 10%));
+  --md-sys-color-surface-bright: light-dark(hsl(330 28% 99%), hsl(330 20% 26%));
+  --md-sys-color-inverse-surface: light-dark(hsl(330 12% 20%), hsl(330 12% 90%));
+  --md-sys-color-inverse-on-surface: light-dark(hsl(330 28% 95%), hsl(330 14% 20%));
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html, body {

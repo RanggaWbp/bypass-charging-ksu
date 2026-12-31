@@ -97,80 +97,18 @@ function t(key) {
 
 function applyPalette(name) {
   const root = document.documentElement;
-  const vars = [
-    '--md-sys-color-primary', '--md-sys-color-on-primary',
-    '--md-sys-color-primary-container', '--md-sys-color-on-primary-container',
-    '--md-sys-color-secondary', '--md-sys-color-on-secondary',
-    '--md-sys-color-secondary-container', '--md-sys-color-on-secondary-container',
-    '--md-sys-color-tertiary', '--md-sys-color-on-tertiary',
-    '--md-sys-color-tertiary-container', '--md-sys-color-on-tertiary-container',
-    '--md-sys-color-inverse-primary',
-  ];
-  if (name === 'monet') {
-    vars.forEach((v) => root.style.removeProperty(v));
-    root.dataset.color = 'monet';
-    return;
-  }
-  delete root.dataset.color;
-  const palette = PALETTES[name];
-  if (!palette || name === 'orange') {
-    vars.forEach((v) => root.style.removeProperty(v));
-    return;
-  }
-  const { h, s } = palette;
-  const t3 = (h + 50) % 360;
-  const set = (name, light, dark) => root.style.setProperty(`--md-sys-color-${name}`, `light-dark(${light}, ${dark})`);
-  set('primary', `hsl(${h} ${s}% 40%)`, `hsl(${h} ${Math.round(s * 0.75)}% 78%)`);
-  set('on-primary', '#ffffff', `hsl(${h} ${Math.round(s * 0.6)}% 22%)`);
-  set('primary-container', `hsl(${h} ${Math.round(s * 0.85)}% 90%)`, `hsl(${h} ${Math.round(s * 0.6)}% 32%)`);
-  set('on-primary-container', `hsl(${h} ${Math.round(s * 0.7)}% 20%)`, `hsl(${h} ${Math.round(s * 0.7)}% 90%)`);
-  set('secondary', `hsl(${h} 22% 42%)`, `hsl(${h} 22% 80%)`);
-  set('on-secondary', '#ffffff', `hsl(${h} 22% 24%)`);
-  set('secondary-container', `hsl(${h} 24% 90%)`, `hsl(${h} 20% 30%)`);
-  set('on-secondary-container', `hsl(${h} 24% 20%)`, `hsl(${h} 22% 90%)`);
-  set('tertiary', `hsl(${t3} ${Math.round(s * 0.6)}% 42%)`, `hsl(${t3} ${Math.round(s * 0.55)}% 78%)`);
-  set('on-tertiary', '#ffffff', `hsl(${t3} 30% 26%)`);
-  set('tertiary-container', `hsl(${t3} ${Math.round(s * 0.55)}% 88%)`, `hsl(${t3} 35% 30%)`);
-  set('on-tertiary-container', `hsl(${t3} ${Math.round(s * 0.5)}% 20%)`, `hsl(${t3} 40% 90%)`);
-  set('inverse-primary', `hsl(${h} ${s}% 78%)`, `hsl(${h} ${s}% 40%)`);
+  root.dataset.color = Object.prototype.hasOwnProperty.call(PALETTES, name) ? name : 'monet';
 }
 
 applyPalette(colorPref);
 
 function applyBackground(name) {
   const root = document.documentElement;
-  const vars = [
-    '--md-sys-color-surface', '--md-sys-color-on-surface',
-    '--md-sys-color-surface-variant', '--md-sys-color-on-surface-variant',
-    '--md-sys-color-outline', '--md-sys-color-outline-variant',
-    '--md-sys-color-surface-container-lowest', '--md-sys-color-surface-container-low',
-    '--md-sys-color-surface-container', '--md-sys-color-surface-container-high',
-    '--md-sys-color-surface-container-highest', '--md-sys-color-surface-dim',
-    '--md-sys-color-surface-bright', '--md-sys-color-inverse-surface',
-    '--md-sys-color-inverse-on-surface',
-  ];
-  const preset = BACKGROUNDS[name];
-  if (!preset || name === 'default') {
-    vars.forEach((v) => root.style.removeProperty(v));
-    return;
+  if (Object.prototype.hasOwnProperty.call(BACKGROUNDS, name) && name !== 'default') {
+    root.dataset.bg = name;
+  } else {
+    delete root.dataset.bg;
   }
-  const { h, s } = preset;
-  const set = (n, light, dark) => root.style.setProperty(`--md-sys-color-${n}`, `light-dark(${light}, ${dark})`);
-  set('surface', `hsl(${h} ${s}% 97%)`, `hsl(${h} ${Math.round(s * 0.6)}% 10%)`);
-  set('on-surface', `hsl(${h} ${Math.min(s, 18)}% 12%)`, `hsl(${h} ${Math.min(s, 14)}% 90%)`);
-  set('surface-variant', `hsl(${h} ${s}% 90%)`, `hsl(${h} ${Math.round(s * 0.7)}% 30%)`);
-  set('on-surface-variant', `hsl(${h} ${Math.min(s, 14)}% 33%)`, `hsl(${h} ${Math.min(s, 12)}% 80%)`);
-  set('outline', `hsl(${h} ${Math.min(s, 12)}% 52%)`, `hsl(${h} ${Math.min(s, 10)}% 62%)`);
-  set('outline-variant', `hsl(${h} ${Math.round(s * 0.7)}% 82%)`, `hsl(${h} ${Math.round(s * 0.7)}% 30%)`);
-  set('surface-container-lowest', `hsl(${h} ${s}% 99%)`, `hsl(${h} ${Math.round(s * 0.7)}% 7%)`);
-  set('surface-container-low', `hsl(${h} ${s}% 96%)`, `hsl(${h} ${Math.round(s * 0.7)}% 12%)`);
-  set('surface-container', `hsl(${h} ${s}% 94%)`, `hsl(${h} ${Math.round(s * 0.7)}% 14%)`);
-  set('surface-container-high', `hsl(${h} ${s}% 92%)`, `hsl(${h} ${Math.round(s * 0.7)}% 18%)`);
-  set('surface-container-highest', `hsl(${h} ${s}% 90%)`, `hsl(${h} ${Math.round(s * 0.7)}% 22%)`);
-  set('surface-dim', `hsl(${h} ${s}% 86%)`, `hsl(${h} ${Math.round(s * 0.6)}% 10%)`);
-  set('surface-bright', `hsl(${h} ${s}% 99%)`, `hsl(${h} ${Math.round(s * 0.7)}% 26%)`);
-  set('inverse-surface', `hsl(${h} ${Math.min(s, 12)}% 20%)`, `hsl(${h} ${Math.min(s, 12)}% 90%)`);
-  set('inverse-on-surface', `hsl(${h} ${s}% 95%)`, `hsl(${h} ${Math.min(s, 14)}% 20%)`);
 }
 
 applyBackground(bgPref);

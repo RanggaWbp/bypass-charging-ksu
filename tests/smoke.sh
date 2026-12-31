@@ -11,7 +11,7 @@ fail() {
 
 for file in module.prop customize.sh service.sh \
   webroot/index.html webroot/styles.css webroot/app.js webroot/locales.js \
-  webroot/m3.css webroot/material.js; do
+  webroot/theme.js webroot/m3.css webroot/material.js; do
   [ -s "$MOD/$file" ] || fail "missing $file"
 done
 
@@ -33,6 +33,7 @@ sh -n "$MOD/service.sh"
 
 if command -v node >/dev/null 2>&1; then
   node --check "$MOD/webroot/app.js"
+  node --check "$MOD/webroot/theme.js"
   node --check "$MOD/webroot/locales.js"
   node --check "$MOD/webroot/material.js"
   LOCALES="$MOD/webroot/locales.js" node --input-type=module <<'JS'
@@ -55,8 +56,8 @@ if grep -RInE 'SMB1355|BYPASS_VOTER|CHG_DISABLE|PL_DISABLE' \
 fi
 
 if grep -nE 'https?://' "$MOD/webroot/index.html" "$MOD/webroot/styles.css" \
-  "$MOD/webroot/app.js" "$MOD/webroot/locales.js" "$MOD/webroot/m3.css" \
-  "$MOD/webroot/material.js" >/dev/null 2>&1; then
+  "$MOD/webroot/app.js" "$MOD/webroot/theme.js" "$MOD/webroot/locales.js" \
+  "$MOD/webroot/m3.css" "$MOD/webroot/material.js" >/dev/null 2>&1; then
   fail "webroot references an external URL"
 fi
 

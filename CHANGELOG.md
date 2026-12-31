@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.6
+
+- Apply the selected color and background before first paint via a blocking
+  `theme.js` script and CSS `:root[data-color]`/`:root[data-bg]` selectors, so
+  the WebUI no longer flashes the default orange/brown theme on open.
+
 ## v1.0.5
 
 - Auto-refresh capacity, charging status, temperature, current, and node state
